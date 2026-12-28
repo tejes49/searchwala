@@ -2,6 +2,10 @@
 
 Product search that finds "Fresh Onion" when customers type `vengaayam`, `வெங்காயம்`, `pyaaz` or `kanda`.
 
+**[Try the demo](https://tejes49.github.io/searchwala/)**
+
+This is an early version, so the API may change before 1.0.
+
 <!-- examples -->
 
 | Customer types | Fuse.js finds | searchwala finds |
@@ -36,6 +40,21 @@ search('vengaayam')
 ```
 
 It has no dependencies. The core is about 6.1 KB (minified and gzipped), the grocery pack is under 10 KB and the construction pack is under 5 KB. TypeScript types are included.
+
+### Without a build tool
+
+Load it from jsDelivr in any web page:
+
+```html
+<script type="module">
+  import { createSearch } from 'https://cdn.jsdelivr.net/npm/searchwala@0.1.0/dist/index.js'
+  import { grocery } from 'https://cdn.jsdelivr.net/npm/searchwala@0.1.0/dist/packs/grocery.js'
+
+  const products = [{ name: 'Fresh Onion 1 kg' }, { name: 'Country Tomato 500 g' }]
+  const search = createSearch(products, { keys: ['name'], languages: ['ta', 'hi'], packs: [grocery] })
+  console.log(search('vengaayam')[0].item.name) // Fresh Onion 1 kg
+</script>
+```
 
 ## How it works
 

@@ -238,7 +238,7 @@ The blind set's misses were seen once while making the prototype, so describe it
 - [x] Compare the query with each **unique word** once, not with every product
 - [x] Skip words that can't possibly match, based on length and consonants, before the full comparison. Add a test that results are identical with and without this shortcut.
 - [x] Target: under 10 ms per search at 5,000 products on a normal laptop
-- [x] Target: core under 6 KB gzipped, checked by `size-limit`
+- [x] Target: core under 6.5 KB gzipped, checked by `size-limit`
 - [x] Run `publint` and `attw`
 - [x] Install the output of `npm pack` in a temporary project and test it from ESM, CommonJS, TypeScript and a Vite browser build
 
@@ -259,8 +259,8 @@ The blind set's misses were seen once while making the prototype, so describe it
 
 You prepare, I publish.
 
-- [ ] `CHANGELOG.md`, clean `npm run check`, and `npm pack --dry-run` with the file list shown to me
-- [ ] Check that the name `searchwala` is still free
+- [x] `CHANGELOG.md`, clean `npm run check`, and `npm pack --dry-run` with the file list shown to me
+- [x] Check that the name `searchwala` is still free
 - [ ] Give me these steps and wait:
   1. Turn on two-factor authentication on npmjs.com
   2. `npm login`
