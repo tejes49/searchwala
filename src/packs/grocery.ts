@@ -56,7 +56,7 @@ export const grocery: Pack = {
     {
       id: 'coriander',
       en: ['coriander'],
-      ta: ['கொத்தமல்லி'],
+      ta: ['கொத்தமல்லி', 'மல்லி'],
       hi: ['धनिया'],
       te: ['కొత్తిమీర'],
       kn: ['ಕೊತ್ತಂಬರಿ'],
@@ -80,7 +80,7 @@ export const grocery: Pack = {
     {
       id: 'salt',
       en: ['salt'],
-      ta: ['உப்பு'],
+      ta: ['உப்பு', 'கல் உப்பு'],
       hi: ['नमक'],
       te: ['ఉప్పు'],
       kn: ['ಉಪ್ಪು'],
@@ -93,7 +93,7 @@ export const grocery: Pack = {
     {
       id: 'sugar',
       en: ['sugar'],
-      ta: ['சர்க்கரை', 'சக்கரை'],
+      ta: ['சர்க்கரை', 'சக்கரை', 'சீனி'],
       hi: ['चीनी'],
       te: ['చక్కెర'],
       kn: ['ಸಕ್ಕರೆ'],
@@ -499,7 +499,7 @@ export const grocery: Pack = {
     {
       id: 'tapioca',
       en: ['tapioca', 'cassava'],
-      ta: ['மரவள்ளிக்கிழங்கு'],
+      ta: ['மரவள்ளிக்கிழங்கு', 'குச்சிக்கிழங்கு', 'கப்பக்கிழங்கு'],
       hi: ['कसावा'],
       te: ['కర్రపెండలం'],
       kn: ['ಮರಗೆಣಸು'],
@@ -583,7 +583,7 @@ export const grocery: Pack = {
         'sweet lime',
         'lemon grass',
       ],
-      ta: ['எலுமிச்சை'],
+      ta: ['எலுமிச்சை', 'எலுமிச்சம்பழம்'],
       hi: ['नींबू'],
       te: ['నిమ్మకాయ'],
       kn: ['ನಿಂಬೆ'],
@@ -1057,7 +1057,7 @@ export const grocery: Pack = {
       id: 'peanut',
       en: ['peanut', 'groundnut'],
       not: ['peanut butter', 'groundnut oil'],
-      ta: ['வேர்க்கடலை', 'நிலக்கடலை'],
+      ta: ['வேர்க்கடலை', 'நிலக்கடலை', 'கடலைக்காய்'],
       hi: ['मूंगफली'],
       te: ['వేరుశనగ'],
       kn: ['ಕಡಲೆಕಾಯಿ'],

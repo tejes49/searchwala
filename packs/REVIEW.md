@@ -7,93 +7,96 @@ its status to `checked`. If it is wrong, fix it in `src/packs/` and run `npm run
 
 | Concept | Word | Status |
 |---|---|---|
-| sand | மணல் | not checked by a native speaker |
-| river-sand | ஆற்று மணல் | not checked by a native speaker |
-| m-sand | எம் சாண்ட் | not checked by a native speaker |
-| p-sand | பி சாண்ட் | not checked by a native speaker |
-| p-sand | பூச்சு மணல் | not checked by a native speaker |
-| cement | சிமெண்ட் | not checked by a native speaker |
-| white-cement | வெள்ளை சிமெண்ட் | not checked by a native speaker |
-| brick | செங்கல் | not checked by a native speaker |
-| fly-ash-brick | ஃப்ளை ஆஷ் பிரிக் | not checked by a native speaker |
-| fly-ash-brick | ஃப்ளை ஆஷ் கல் | not checked by a native speaker |
-| aac-block | ஏஏசி பிளாக் | not checked by a native speaker |
-| hollow-block | ஹாலோ பிளாக் | not checked by a native speaker |
-| solid-block | சாலிட் பிளாக் | not checked by a native speaker |
-| steel-rod | கம்பி | not checked by a native speaker |
-| binding-wire | கட்டு கம்பி | not checked by a native speaker |
-| gravel | ஜல்லி | not checked by a native speaker |
-| gravel | ப்ளூ மெட்டல் | not checked by a native speaker |
-| stone | கல் | not checked by a native speaker |
-| stone | கருங்கல் | not checked by a native speaker |
-| soil | மண் | not checked by a native speaker |
-| soil | செம்மண் | not checked by a native speaker |
-| concrete | கான்கிரீட் | not checked by a native speaker |
-| tile | டைல்ஸ் | not checked by a native speaker |
-| tile | தரை டைல்ஸ் | not checked by a native speaker |
-| roof-tile | ஓடு | not checked by a native speaker |
-| granite | கிரானைட் | not checked by a native speaker |
-| marble | பளிங்கு | not checked by a native speaker |
-| marble | மார்பிள் | not checked by a native speaker |
-| kadappa-stone | கடப்பா கல் | not checked by a native speaker |
-| paint | பெயிண்ட் | not checked by a native speaker |
-| emulsion | எமல்ஷன் | not checked by a native speaker |
-| primer | பிரைமர் | not checked by a native speaker |
-| distemper | டிஸ்டெம்பர் | not checked by a native speaker |
-| wall-putty | புட்டி | not checked by a native speaker |
-| wall-putty | பட்டி | not checked by a native speaker |
-| lime | சுண்ணாம்பு | not checked by a native speaker |
-| thinner | தின்னர் | not checked by a native speaker |
-| wire | ஒயர் | not checked by a native speaker |
-| wire | வயர் | not checked by a native speaker |
-| wire | கரண்ட் வயர் | not checked by a native speaker |
-| cable | கேபிள் | not checked by a native speaker |
-| switch | சுவிட்ச் | not checked by a native speaker |
-| socket | சாக்கெட் | not checked by a native speaker |
-| bulb | பல்பு | not checked by a native speaker |
-| fan | மின்விசிறி | not checked by a native speaker |
-| fan | ஃபேன் | not checked by a native speaker |
-| pipe | குழாய் | not checked by a native speaker |
-| pipe | பைப் | not checked by a native speaker |
-| tap | குழாய் | not checked by a native speaker |
-| elbow | எல்போ | not checked by a native speaker |
-| valve | வால்வு | not checked by a native speaker |
-| water-tank | தண்ணீர் தொட்டி | not checked by a native speaker |
-| water-tank | தண்ணி தொட்டி | not checked by a native speaker |
-| pump | பம்ப் | not checked by a native speaker |
-| wash-basin | வாஷ் பேசின் | not checked by a native speaker |
-| plywood | பிளைவுட் | not checked by a native speaker |
-| wood | மரம் | not checked by a native speaker |
-| wood | மரக்கட்டை | not checked by a native speaker |
-| teak | தேக்கு | not checked by a native speaker |
-| bamboo | மூங்கில் | not checked by a native speaker |
-| door | கதவு | not checked by a native speaker |
-| window | ஜன்னல் | not checked by a native speaker |
-| glass | கண்ணாடி | not checked by a native speaker |
-| nail | ஆணி | not checked by a native speaker |
-| screw | ஸ்க்ரூ | not checked by a native speaker |
-| screw | திருகு | not checked by a native speaker |
-| bolt | போல்ட் | not checked by a native speaker |
-| hinge | கீல் | not checked by a native speaker |
-| latch | தாழ்ப்பாள் | not checked by a native speaker |
-| lock | பூட்டு | not checked by a native speaker |
-| barbed-wire | முள் கம்பி | not checked by a native speaker |
-| wire-mesh | கம்பி வலை | not checked by a native speaker |
-| roofing-sheet | தகரம் | not checked by a native speaker |
-| glue | பசை | not checked by a native speaker |
-| sandpaper | உப்புத்தாள் | not checked by a native speaker |
-| paint-brush | பெயிண்ட் பிரஷ் | not checked by a native speaker |
-| hammer | சுத்தியல் | not checked by a native speaker |
-| hammer | சுத்தி | not checked by a native speaker |
-| shovel | மண்வெட்டி | not checked by a native speaker |
-| crowbar | கடப்பாரை | not checked by a native speaker |
+| sand | மணல் | checked |
+| river-sand | ஆற்று மணல் | checked |
+| m-sand | எம் சாண்ட் | checked |
+| p-sand | பி சாண்ட் | checked |
+| p-sand | பூச்சு மணல் | checked |
+| cement | சிமெண்ட் | checked |
+| white-cement | வெள்ளை சிமெண்ட் | checked |
+| brick | செங்கல் | checked |
+| fly-ash-brick | ஃப்ளை ஆஷ் பிரிக் | checked |
+| fly-ash-brick | ஃப்ளை ஆஷ் கல் | checked |
+| aac-block | ஏஏசி பிளாக் | checked |
+| hollow-block | ஹாலோ பிளாக் | checked |
+| solid-block | சாலிட் பிளாக் | checked |
+| steel-rod | கம்பி | checked |
+| steel-rod | முறுக்கு கம்பி | checked |
+| binding-wire | கட்டு கம்பி | checked |
+| gravel | ஜல்லி | checked |
+| gravel | ப்ளூ மெட்டல் | checked |
+| stone | கல் | checked |
+| stone | கருங்கல் | checked |
+| soil | மண் | checked |
+| soil | செம்மண் | checked |
+| concrete | கான்கிரீட் | checked |
+| tile | டைல்ஸ் | checked |
+| tile | தரை டைல்ஸ் | checked |
+| roof-tile | ஓடு | checked |
+| granite | கிரானைட் | checked |
+| marble | பளிங்கு | checked |
+| marble | மார்பிள் | checked |
+| kadappa-stone | கடப்பா கல் | checked |
+| paint | பெயிண்ட் | checked |
+| emulsion | எமல்ஷன் | checked |
+| primer | பிரைமர் | checked |
+| distemper | டிஸ்டெம்பர் | checked |
+| wall-putty | புட்டி | checked |
+| wall-putty | பட்டி | checked |
+| lime | சுண்ணாம்பு | checked |
+| thinner | தின்னர் | checked |
+| wire | ஒயர் | checked |
+| wire | வயர் | checked |
+| wire | கரண்ட் வயர் | checked |
+| cable | கேபிள் | checked |
+| switch | சுவிட்ச் | checked |
+| socket | சாக்கெட் | checked |
+| bulb | பல்பு | checked |
+| fan | மின்விசிறி | checked |
+| fan | ஃபேன் | checked |
+| pipe | குழாய் | checked |
+| pipe | பைப் | checked |
+| tap | குழாய் | checked |
+| elbow | எல்போ | checked |
+| valve | வால்வு | checked |
+| water-tank | தண்ணீர் தொட்டி | checked |
+| water-tank | தண்ணி தொட்டி | checked |
+| pump | பம்ப் | checked |
+| wash-basin | வாஷ் பேசின் | checked |
+| plywood | பிளைவுட் | checked |
+| wood | மரம் | checked |
+| wood | மரக்கட்டை | checked |
+| teak | தேக்கு | checked |
+| bamboo | மூங்கில் | checked |
+| door | கதவு | checked |
+| window | ஜன்னல் | checked |
+| glass | கண்ணாடி | checked |
+| nail | ஆணி | checked |
+| screw | ஸ்க்ரூ | checked |
+| screw | திருகு | checked |
+| bolt | போல்ட் | checked |
+| hinge | கீல் | checked |
+| latch | தாழ்ப்பாள் | checked |
+| lock | பூட்டு | checked |
+| barbed-wire | முள் கம்பி | checked |
+| wire-mesh | கம்பி வலை | checked |
+| roofing-sheet | தகரம் | checked |
+| glue | பசை | checked |
+| sandpaper | உப்புத்தாள் | checked |
+| paint-brush | பெயிண்ட் பிரஷ் | checked |
+| hammer | சுத்தியல் | checked |
+| hammer | சுத்தி | checked |
+| shovel | மண்வெட்டி | checked |
+| shovel | மம்பட்டி | checked |
+| shovel | மம்முட்டி | checked |
+| crowbar | கடப்பாரை | checked |
 | trowel | கரணை | not checked by a native speaker |
-| saw | ரம்பம் | not checked by a native speaker |
-| ladder | ஏணி | not checked by a native speaker |
-| rope | கயிறு | not checked by a native speaker |
-| bucket | வாளி | not checked by a native speaker |
-| bucket | பக்கெட் | not checked by a native speaker |
-| tarpaulin | தார்பாய் | not checked by a native speaker |
+| saw | ரம்பம் | checked |
+| ladder | ஏணி | checked |
+| rope | கயிறு | checked |
+| bucket | வாளி | checked |
+| bucket | பக்கெட் | checked |
+| tarpaulin | தார்பாய் | checked |
 
 ## construction: Hindi
 
@@ -425,146 +428,153 @@ its status to `checked`. If it is wrong, fix it in `src/packs/` and run `npm run
 
 | Concept | Word | Status |
 |---|---|---|
-| onion | வெங்காயம் | not checked by a native speaker |
-| small-onion | சின்ன வெங்காயம் | not checked by a native speaker |
-| tomato | தக்காளி | not checked by a native speaker |
-| potato | உருளைக்கிழங்கு | not checked by a native speaker |
-| turmeric | மஞ்சள் | not checked by a native speaker |
-| coriander | கொத்தமல்லி | not checked by a native speaker |
-| cumin | சீரகம் | not checked by a native speaker |
-| salt | உப்பு | not checked by a native speaker |
-| rock-salt | இந்துப்பு | not checked by a native speaker |
-| sugar | சர்க்கரை | not checked by a native speaker |
-| sugar | சக்கரை | not checked by a native speaker |
-| milk | பால் | not checked by a native speaker |
-| curd | தயிர் | not checked by a native speaker |
-| rice | அரிசி | not checked by a native speaker |
-| okra | வெண்டைக்காய் | not checked by a native speaker |
-| brinjal | கத்தரிக்காய் | not checked by a native speaker |
-| garlic | பூண்டு | not checked by a native speaker |
-| ginger | இஞ்சி | not checked by a native speaker |
-| coconut | தேங்காய் | not checked by a native speaker |
-| chilli | மிளகாய் | not checked by a native speaker |
-| green-chilli | பச்சை மிளகாய் | not checked by a native speaker |
-| dry-chilli | வரமிளகாய் | not checked by a native speaker |
-| dry-chilli | காய்ந்த மிளகாய் | not checked by a native speaker |
-| jaggery | வெல்லம் | not checked by a native speaker |
-| palm-jaggery | கருப்பட்டி | not checked by a native speaker |
-| tamarind | புளி | not checked by a native speaker |
-| drumstick | முருங்கைக்காய் | not checked by a native speaker |
-| drumstick-leaves | முருங்கைக்கீரை | not checked by a native speaker |
-| carrot | கேரட் | not checked by a native speaker |
-| beetroot | பீட்ரூட் | not checked by a native speaker |
-| cabbage | முட்டைக்கோஸ் | not checked by a native speaker |
-| cauliflower | காலிஃபிளவர் | not checked by a native speaker |
-| beans | பீன்ஸ் | not checked by a native speaker |
-| broad-beans | அவரைக்காய் | not checked by a native speaker |
-| cluster-beans | கொத்தவரங்காய் | not checked by a native speaker |
-| bitter-gourd | பாகற்காய் | not checked by a native speaker |
-| bitter-gourd | பாவக்காய் | not checked by a native speaker |
-| bottle-gourd | சுரைக்காய் | not checked by a native speaker |
-| ridge-gourd | பீர்க்கங்காய் | not checked by a native speaker |
-| snake-gourd | புடலங்காய் | not checked by a native speaker |
-| ivy-gourd | கோவைக்காய் | not checked by a native speaker |
-| ash-gourd | வெள்ளை பூசணி | not checked by a native speaker |
-| ash-gourd | நீர் பூசணி | not checked by a native speaker |
-| pumpkin | பூசணிக்காய் | not checked by a native speaker |
-| pumpkin | பரங்கிக்காய் | not checked by a native speaker |
-| cucumber | வெள்ளரிக்காய் | not checked by a native speaker |
-| radish | முள்ளங்கி | not checked by a native speaker |
-| capsicum | குடைமிளகாய் | not checked by a native speaker |
-| yam | சேனைக்கிழங்கு | not checked by a native speaker |
-| colocasia | சேப்பங்கிழங்கு | not checked by a native speaker |
-| sweet-potato | சர்க்கரைவள்ளிக்கிழங்கு | not checked by a native speaker |
-| tapioca | மரவள்ளிக்கிழங்கு | not checked by a native speaker |
-| banana | வாழைப்பழம் | not checked by a native speaker |
-| raw-banana | வாழைக்காய் | not checked by a native speaker |
-| curry-leaves | கறிவேப்பிலை | not checked by a native speaker |
-| mint | புதினா | not checked by a native speaker |
-| spinach | பசலைக்கீரை | not checked by a native speaker |
-| spinach | பாலக்கீரை | not checked by a native speaker |
-| greens | கீரை | not checked by a native speaker |
-| lemon | எலுமிச்சை | not checked by a native speaker |
-| mango | மாம்பழம் | not checked by a native speaker |
-| raw-mango | மாங்காய் | not checked by a native speaker |
-| apple | ஆப்பிள் | not checked by a native speaker |
-| orange | ஆரஞ்சு | not checked by a native speaker |
-| grapes | திராட்சை | not checked by a native speaker |
-| pomegranate | மாதுளை | not checked by a native speaker |
-| guava | கொய்யாப்பழம் | not checked by a native speaker |
-| guava | கொய்யா | not checked by a native speaker |
-| papaya | பப்பாளி | not checked by a native speaker |
-| watermelon | தர்பூசணி | not checked by a native speaker |
-| pineapple | அன்னாசிப்பழம் | not checked by a native speaker |
-| jackfruit | பலாப்பழம் | not checked by a native speaker |
-| dates | பேரீச்சம்பழம் | not checked by a native speaker |
-| betel-leaf | வெற்றிலை | not checked by a native speaker |
-| betel-leaf | வெத்தலை | not checked by a native speaker |
-| areca-nut | பாக்கு | not checked by a native speaker |
-| pepper | மிளகு | not checked by a native speaker |
-| mustard | கடுகு | not checked by a native speaker |
-| fenugreek | வெந்தயம் | not checked by a native speaker |
-| fennel | சோம்பு | not checked by a native speaker |
-| fennel | பெருஞ்சீரகம் | not checked by a native speaker |
-| cinnamon | பட்டை | not checked by a native speaker |
-| cinnamon | இலவங்கப்பட்டை | not checked by a native speaker |
-| cloves | கிராம்பு | not checked by a native speaker |
-| cardamom | ஏலக்காய் | not checked by a native speaker |
-| asafoetida | பெருங்காயம் | not checked by a native speaker |
-| sesame | எள் | not checked by a native speaker |
-| sesame | எள்ளு | not checked by a native speaker |
-| wheat | கோதுமை | not checked by a native speaker |
-| wheat-flour | கோதுமை மாவு | not checked by a native speaker |
-| flour | மாவு | not checked by a native speaker |
-| maida | மைதா | not checked by a native speaker |
-| semolina | ரவை | not checked by a native speaker |
-| gram-flour | கடலை மாவு | not checked by a native speaker |
-| ragi | கேழ்வரகு | not checked by a native speaker |
-| ragi | ராகி | not checked by a native speaker |
-| pearl-millet | கம்பு | not checked by a native speaker |
-| toor-dal | துவரம் பருப்பு | not checked by a native speaker |
-| urad-dal | உளுத்தம் பருப்பு | not checked by a native speaker |
-| urad-dal | உளுந்து | not checked by a native speaker |
-| moong-dal | பாசிப்பருப்பு | not checked by a native speaker |
-| chana-dal | கடலைப்பருப்பு | not checked by a native speaker |
-| dal | பருப்பு | not checked by a native speaker |
-| green-gram | பச்சைப்பயறு | not checked by a native speaker |
-| chickpea | கொண்டைக்கடலை | not checked by a native speaker |
-| horse-gram | கொள்ளு | not checked by a native speaker |
-| peas | பட்டாணி | not checked by a native speaker |
-| peanut | வேர்க்கடலை | not checked by a native speaker |
-| peanut | நிலக்கடலை | not checked by a native speaker |
-| cashew | முந்திரி | not checked by a native speaker |
-| almond | பாதாம் | not checked by a native speaker |
-| poha | அவல் | not checked by a native speaker |
-| sago | ஜவ்வரிசி | not checked by a native speaker |
-| vermicelli | சேமியா | not checked by a native speaker |
-| tea | தேயிலை | not checked by a native speaker |
-| tea | டீத்தூள் | not checked by a native speaker |
-| coffee | காபி | not checked by a native speaker |
-| oil | எண்ணெய் | not checked by a native speaker |
-| oil | எண்ணை | not checked by a native speaker |
-| coconut-oil | தேங்காய் எண்ணெய் | not checked by a native speaker |
-| sesame-oil | நல்லெண்ணெய் | not checked by a native speaker |
-| ghee | நெய் | not checked by a native speaker |
-| butter | வெண்ணெய் | not checked by a native speaker |
-| butter | வெண்ணை | not checked by a native speaker |
-| buttermilk | மோர் | not checked by a native speaker |
-| paneer | பன்னீர் | not checked by a native speaker |
-| egg | முட்டை | not checked by a native speaker |
-| chicken | கோழி | not checked by a native speaker |
-| chicken | சிக்கன் | not checked by a native speaker |
-| mutton | ஆட்டுக்கறி | not checked by a native speaker |
-| mutton | மட்டன் | not checked by a native speaker |
-| fish | மீன் | not checked by a native speaker |
-| dry-fish | கருவாடு | not checked by a native speaker |
-| prawn | இறால் | not checked by a native speaker |
-| honey | தேன் | not checked by a native speaker |
-| pickle | ஊறுகாய் | not checked by a native speaker |
-| papad | அப்பளம் | not checked by a native speaker |
-| mushroom | காளான் | not checked by a native speaker |
-| gooseberry | நெல்லிக்காய் | not checked by a native speaker |
-| tender-coconut | இளநீர் | not checked by a native speaker |
+| onion | வெங்காயம் | checked |
+| small-onion | சின்ன வெங்காயம் | checked |
+| tomato | தக்காளி | checked |
+| potato | உருளைக்கிழங்கு | checked |
+| turmeric | மஞ்சள் | checked |
+| coriander | கொத்தமல்லி | checked |
+| coriander | மல்லி | checked |
+| cumin | சீரகம் | checked |
+| salt | உப்பு | checked |
+| salt | கல் உப்பு | checked |
+| rock-salt | இந்துப்பு | checked |
+| sugar | சர்க்கரை | checked |
+| sugar | சக்கரை | checked |
+| sugar | சீனி | checked |
+| milk | பால் | checked |
+| curd | தயிர் | checked |
+| rice | அரிசி | checked |
+| okra | வெண்டைக்காய் | checked |
+| brinjal | கத்தரிக்காய் | checked |
+| garlic | பூண்டு | checked |
+| ginger | இஞ்சி | checked |
+| coconut | தேங்காய் | checked |
+| chilli | மிளகாய் | checked |
+| green-chilli | பச்சை மிளகாய் | checked |
+| dry-chilli | வரமிளகாய் | checked |
+| dry-chilli | காய்ந்த மிளகாய் | checked |
+| jaggery | வெல்லம் | checked |
+| palm-jaggery | கருப்பட்டி | checked |
+| tamarind | புளி | checked |
+| drumstick | முருங்கைக்காய் | checked |
+| drumstick-leaves | முருங்கைக்கீரை | checked |
+| carrot | கேரட் | checked |
+| beetroot | பீட்ரூட் | checked |
+| cabbage | முட்டைக்கோஸ் | checked |
+| cauliflower | காலிஃபிளவர் | checked |
+| beans | பீன்ஸ் | checked |
+| broad-beans | அவரைக்காய் | checked |
+| cluster-beans | கொத்தவரங்காய் | checked |
+| bitter-gourd | பாகற்காய் | checked |
+| bitter-gourd | பாவக்காய் | checked |
+| bottle-gourd | சுரைக்காய் | checked |
+| ridge-gourd | பீர்க்கங்காய் | checked |
+| snake-gourd | புடலங்காய் | checked |
+| ivy-gourd | கோவைக்காய் | checked |
+| ash-gourd | வெள்ளை பூசணி | checked |
+| ash-gourd | நீர் பூசணி | checked |
+| pumpkin | பூசணிக்காய் | checked |
+| pumpkin | பரங்கிக்காய் | checked |
+| cucumber | வெள்ளரிக்காய் | checked |
+| radish | முள்ளங்கி | checked |
+| capsicum | குடைமிளகாய் | checked |
+| yam | சேனைக்கிழங்கு | checked |
+| colocasia | சேப்பங்கிழங்கு | checked |
+| sweet-potato | சர்க்கரைவள்ளிக்கிழங்கு | checked |
+| tapioca | மரவள்ளிக்கிழங்கு | checked |
+| tapioca | குச்சிக்கிழங்கு | checked |
+| tapioca | கப்பக்கிழங்கு | checked |
+| banana | வாழைப்பழம் | checked |
+| raw-banana | வாழைக்காய் | checked |
+| curry-leaves | கறிவேப்பிலை | checked |
+| mint | புதினா | checked |
+| spinach | பசலைக்கீரை | checked |
+| spinach | பாலக்கீரை | checked |
+| greens | கீரை | checked |
+| lemon | எலுமிச்சை | checked |
+| lemon | எலுமிச்சம்பழம் | checked |
+| mango | மாம்பழம் | checked |
+| raw-mango | மாங்காய் | checked |
+| apple | ஆப்பிள் | checked |
+| orange | ஆரஞ்சு | checked |
+| grapes | திராட்சை | checked |
+| pomegranate | மாதுளை | checked |
+| guava | கொய்யாப்பழம் | checked |
+| guava | கொய்யா | checked |
+| papaya | பப்பாளி | checked |
+| watermelon | தர்பூசணி | checked |
+| pineapple | அன்னாசிப்பழம் | checked |
+| jackfruit | பலாப்பழம் | checked |
+| dates | பேரீச்சம்பழம் | checked |
+| betel-leaf | வெற்றிலை | checked |
+| betel-leaf | வெத்தலை | checked |
+| areca-nut | பாக்கு | checked |
+| pepper | மிளகு | checked |
+| mustard | கடுகு | checked |
+| fenugreek | வெந்தயம் | checked |
+| fennel | சோம்பு | checked |
+| fennel | பெருஞ்சீரகம் | checked |
+| cinnamon | பட்டை | checked |
+| cinnamon | இலவங்கப்பட்டை | checked |
+| cloves | கிராம்பு | checked |
+| cardamom | ஏலக்காய் | checked |
+| asafoetida | பெருங்காயம் | checked |
+| sesame | எள் | checked |
+| sesame | எள்ளு | checked |
+| wheat | கோதுமை | checked |
+| wheat-flour | கோதுமை மாவு | checked |
+| flour | மாவு | checked |
+| maida | மைதா | checked |
+| semolina | ரவை | checked |
+| gram-flour | கடலை மாவு | checked |
+| ragi | கேழ்வரகு | checked |
+| ragi | ராகி | checked |
+| pearl-millet | கம்பு | checked |
+| toor-dal | துவரம் பருப்பு | checked |
+| urad-dal | உளுத்தம் பருப்பு | checked |
+| urad-dal | உளுந்து | checked |
+| moong-dal | பாசிப்பருப்பு | checked |
+| chana-dal | கடலைப்பருப்பு | checked |
+| dal | பருப்பு | checked |
+| green-gram | பச்சைப்பயறு | checked |
+| chickpea | கொண்டைக்கடலை | checked |
+| horse-gram | கொள்ளு | checked |
+| peas | பட்டாணி | checked |
+| peanut | வேர்க்கடலை | checked |
+| peanut | நிலக்கடலை | checked |
+| peanut | கடலைக்காய் | checked |
+| cashew | முந்திரி | checked |
+| almond | பாதாம் | checked |
+| poha | அவல் | checked |
+| sago | ஜவ்வரிசி | checked |
+| vermicelli | சேமியா | checked |
+| tea | தேயிலை | checked |
+| tea | டீத்தூள் | checked |
+| coffee | காபி | checked |
+| oil | எண்ணெய் | checked |
+| oil | எண்ணை | checked |
+| coconut-oil | தேங்காய் எண்ணெய் | checked |
+| sesame-oil | நல்லெண்ணெய் | checked |
+| ghee | நெய் | checked |
+| butter | வெண்ணெய் | checked |
+| butter | வெண்ணை | checked |
+| buttermilk | மோர் | checked |
+| paneer | பன்னீர் | checked |
+| egg | முட்டை | checked |
+| chicken | கோழி | checked |
+| chicken | சிக்கன் | checked |
+| mutton | ஆட்டுக்கறி | checked |
+| mutton | மட்டன் | checked |
+| fish | மீன் | checked |
+| dry-fish | கருவாடு | checked |
+| prawn | இறால் | checked |
+| honey | தேன் | checked |
+| pickle | ஊறுகாய் | checked |
+| papad | அப்பளம் | checked |
+| mushroom | காளான் | checked |
+| gooseberry | நெல்லிக்காய் | checked |
+| tender-coconut | இளநீர் | checked |
 
 ## grocery: Hindi
 

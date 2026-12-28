@@ -1,0 +1,334 @@
+{
+  "about": "Added in Phase 3, before tuning. Tune on `unrelatedTune`; `unrelatedHeldOut` is only reported.",
+  "english": [
+    {
+      "q": "onions",
+      "id": 0
+    },
+    {
+      "q": "tomatoes",
+      "id": 1
+    },
+    {
+      "q": "potato 1 kg",
+      "id": 2
+    },
+    {
+      "q": "turmeric powder",
+      "id": 3
+    },
+    {
+      "q": "coriander leaves",
+      "id": 4
+    },
+    {
+      "q": "jeera",
+      "id": 5
+    },
+    {
+      "q": "cumin seeds",
+      "id": 5
+    },
+    {
+      "q": "iodised salt",
+      "id": 6
+    },
+    {
+      "q": "white sugar",
+      "id": 7
+    },
+    {
+      "q": "full cream milk",
+      "id": 8
+    },
+    {
+      "q": "yogurt",
+      "id": 9
+    },
+    {
+      "q": "ponni rice 25kg",
+      "id": 10
+    },
+    {
+      "q": "ladies finger",
+      "id": 11
+    },
+    {
+      "q": "eggplant",
+      "id": 12
+    },
+    {
+      "q": "garlic 250 g",
+      "id": 13
+    },
+    {
+      "q": "ginger",
+      "id": 14
+    },
+    {
+      "q": "coconuts",
+      "id": 15
+    },
+    {
+      "q": "green chillies",
+      "id": 16
+    },
+    {
+      "q": "organic jaggery",
+      "id": 17
+    },
+    {
+      "q": "tamarind",
+      "id": 18
+    },
+    {
+      "q": "m sand",
+      "id": 19
+    },
+    {
+      "q": "msand",
+      "id": 19
+    },
+    {
+      "q": "sand",
+      "id": 19
+    },
+    {
+      "q": "red brick",
+      "id": 20
+    },
+    {
+      "q": "bricks",
+      "id": 20
+    },
+    {
+      "q": "opc cement",
+      "id": 21
+    },
+    {
+      "q": "steel rod 12mm",
+      "id": 22
+    },
+    {
+      "q": "tmt bar",
+      "id": 22
+    },
+    {
+      "q": "blue metal",
+      "id": 23
+    },
+    {
+      "q": "gravel 20 mm",
+      "id": 23
+    },
+    {
+      "q": "nails",
+      "id": 24
+    },
+    {
+      "q": "wire nail",
+      "id": 24
+    },
+    {
+      "q": "lime powder",
+      "id": 25
+    },
+    {
+      "q": "emulsion paint",
+      "id": 26
+    },
+    {
+      "q": "wire",
+      "id": 27
+    },
+    {
+      "q": "copper wire",
+      "id": 27
+    },
+    {
+      "q": "pvc pipe",
+      "id": 28
+    },
+    {
+      "q": "pipes",
+      "id": 28
+    }
+  ],
+  "unrelatedTune": [
+    "soap",
+    "toothbrush",
+    "razor",
+    "pillow",
+    "carpet",
+    "chair",
+    "lamp",
+    "clock",
+    "bracelet",
+    "ring",
+    "trousers",
+    "jacket",
+    "shoes",
+    "belt",
+    "backpack",
+    "pencil",
+    "stapler",
+    "calculator",
+    "router",
+    "tripod",
+    "refrigerator",
+    "kettle",
+    "stove",
+    "fork",
+    "tumbler",
+    "tyre",
+    "doll",
+    "chess",
+    "racket",
+    "vitamin",
+    "thermos",
+    "sunscreen",
+    "diary",
+    "novel"
+  ],
+  "unrelatedHeldOut": [
+    "detergent",
+    "comb",
+    "towel",
+    "bedsheet",
+    "table",
+    "cupboard",
+    "torch",
+    "watch",
+    "earring",
+    "shirt",
+    "saree",
+    "socks",
+    "slippers",
+    "handbag",
+    "suitcase",
+    "eraser",
+    "scissors",
+    "tablet",
+    "earphones",
+    "microwave",
+    "toaster",
+    "mixer",
+    "spoon",
+    "plate",
+    "scooter",
+    "toy",
+    "puzzle",
+    "volleyball",
+    "dumbbell",
+    "syrup",
+    "deodorant",
+    "incense",
+    "magazine",
+    "sandal"
+  ],
+  "devLanguages": {
+    "ta": [
+      "vengayam",
+      "vengaayam",
+      "வெங்காயம்",
+      "thakkali",
+      "takkali",
+      "urulaikilangu",
+      "urulaikizhangu",
+      "manjal",
+      "kothamalli",
+      "kottamalli",
+      "seeragam",
+      "uppu",
+      "sakkarai",
+      "paal",
+      "thayir",
+      "tayir",
+      "arisi",
+      "vendakkai",
+      "vendaikkai",
+      "kathirikai",
+      "kathrikkai",
+      "poondu",
+      "inji",
+      "thengai",
+      "tengai",
+      "milagai",
+      "மிளகாய்",
+      "vellam",
+      "puli",
+      "manal",
+      "manel",
+      "மணல்",
+      "sengal",
+      "chengal",
+      "செங்கல்",
+      "சிமெண்ட்",
+      "kambi",
+      "jalli",
+      "aani",
+      "sunnambu",
+      "chunnambu"
+    ],
+    "hi": [
+      "pyaaz",
+      "pyaj",
+      "piyaj",
+      "प्याज",
+      "tamatar",
+      "tamater",
+      "aloo",
+      "alu",
+      "haldi",
+      "dhaniya",
+      "dania",
+      "jeera",
+      "zeera",
+      "namak",
+      "cheeni",
+      "chini",
+      "doodh",
+      "dudh",
+      "dahi",
+      "chawal",
+      "bhindi",
+      "baingan",
+      "lahsun",
+      "lasun",
+      "adrak",
+      "nariyal",
+      "mirchi",
+      "gud",
+      "imli",
+      "reti",
+      "baalu",
+      "eent",
+      "sariya",
+      "saria",
+      "gitti",
+      "keel",
+      "chuna"
+    ],
+    "mr": ["kanda", "batata", "vaangi"],
+    "te": [
+      "ullipaya",
+      "tamaata",
+      "pasupu",
+      "kothimeera",
+      "chakkera",
+      "perugu",
+      "biyyam",
+      "bendakaya",
+      "vankaya",
+      "vellulli",
+      "allam",
+      "kobbari",
+      "bellam",
+      "kankara"
+    ],
+    "kn": ["eerulli", "ಈರುಳ್ಳಿ", "mosaru", "akki", "ittige"],
+    "ml": ["savala", "jeerakam", "mulaku"],
+    "bn": ["holud"],
+    "en": ["simint", "cement", "siment", "peint"]
+  }
+}

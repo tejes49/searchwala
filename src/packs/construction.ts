@@ -61,7 +61,7 @@ export const construction: Pack = {
     {
       id: 'steel-rod',
       en: ['steel rod', 'tmt bar', 'tmt rod', 'tmt steel', 'steel bar', 'rebar'],
-      ta: ['கம்பி'],
+      ta: ['கம்பி', 'முறுக்கு கம்பி'],
       hi: ['सरिया'],
       kn: ['ಕಂಬಿ'],
       ml: ['കമ്പി'],
@@ -489,7 +489,7 @@ export const construction: Pack = {
     {
       id: 'shovel',
       en: ['shovel', 'spade'],
-      ta: ['மண்வெட்டி'],
+      ta: ['மண்வெட்டி', 'மம்பட்டி', 'மம்முட்டி'],
       hi: ['फावड़ा'],
       te: ['పార'],
       kn: ['ಗುದ್ದಲಿ'],
