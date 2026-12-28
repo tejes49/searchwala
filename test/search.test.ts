@@ -123,6 +123,27 @@ describe('English pack names', () => {
   })
 })
 
+describe('two swapped letters in an English product name', () => {
+  test.each([
+    ['onoin', 'Fresh Onion 1 kg', 'onion'],
+    ['cemnet', 'OPC 53 Cement 50 kg', 'cement'],
+    ['tomtao', 'Country Tomato 500 g', 'tomato'],
+  ])('%s finds %s', (query, name, matched) => {
+    expect(first(query)).toMatchObject({ item: { name }, via: 'sound', matched })
+    expect(first(query)?.score).toBeCloseTo(0.91)
+  })
+
+  test('the right spelling still scores higher', () => {
+    expect(first('onion')?.score).toBeGreaterThan(first('onoin')?.score ?? 1)
+  })
+
+  test('a word in an Indian script gets no such help', () => {
+    const find = createSearch(named('மணல்'), { keys: ['name'], languages: ['ta'], packs })
+    expect(find('மணல்')).toHaveLength(1)
+    expect(find('மலண்')).toEqual([])
+  })
+})
+
 describe('several words', () => {
   test.each([
     ['red brick', 20],

@@ -1163,7 +1163,7 @@ export const grocery: Pack = {
     {
       id: 'coconut-oil',
       en: ['coconut oil'],
-      ta: ['தேங்காய் எண்ணெய்'],
+      ta: ['தேங்காய் எண்ணெய்', 'தேங்காய் எண்ணை'],
       hi: ['नारियल तेल'],
       te: ['కొబ్బరి నూనె'],
       kn: ['ಕೊಬ್ಬರಿ ಎಣ್ಣೆ'],
@@ -1175,7 +1175,7 @@ export const grocery: Pack = {
     {
       id: 'sesame-oil',
       en: ['sesame oil', 'gingelly oil'],
-      ta: ['நல்லெண்ணெய்'],
+      ta: ['நல்லெண்ணெய்', 'நல்லெண்ணை'],
       hi: ['तिल का तेल'],
       te: ['నువ్వుల నూనె'],
       kn: ['ಎಳ್ಳೆಣ್ಣೆ'],

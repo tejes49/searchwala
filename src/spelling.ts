@@ -30,3 +30,22 @@ export function typos(typed: string, word: string): number | undefined {
   const count = rows[typed.length]?.[word.length] as number
   return count <= allowed ? count : undefined
 }
+
+/**
+ * Whether two neighbouring letters are swapped and the rest is right: "onoin" for onion. Only for
+ * words in English letters. The first letter must be right here too.
+ */
+export function isSwapped(typed: string, word: string): boolean {
+  if (typed.length !== word.length || word.length < ONE_TYPO_FROM || typed[0] !== word[0]) {
+    return false
+  }
+  let i = 1
+  while (i < word.length && typed[i] === word[i]) i++
+  return (
+    i + 1 < word.length &&
+    typed[i] === word[i + 1] &&
+    typed[i + 1] === word[i] &&
+    typed.slice(i + 2) === word.slice(i + 2) &&
+    /^[a-z]+$/.test(word)
+  )
+}

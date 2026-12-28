@@ -1,7 +1,7 @@
 import { createLinker, sameWord, wordForms } from './link'
 import { checkLimit, checkOptions } from './options'
 import { listen, prepare, type SoundWord, similarity } from './sound'
-import { typos } from './spelling'
+import { isSwapped, typos } from './spelling'
 import { isPacking, type Size, tokenize } from './tokenize'
 import {
   EXTRA_FOR_ONE_CONSONANT,
@@ -129,7 +129,10 @@ export function createSearch<T>(products: readonly T[], options: SearchOptions):
         : startScore(word, entry.key)
       if (text > 0) offer(entry, 'text', text)
       // Nothing that only sounds alike can beat the start of the same word.
-      const sound = text > PRODUCT_SOUND ? 0 : soundsLike(entry) * PRODUCT_SOUND
+      let sound = text > PRODUCT_SOUND ? 0 : soundsLike(entry) * PRODUCT_SOUND
+      // Two swapped letters are a slip of the finger, not another sound. Pack words in Indian
+      // languages never get this: they are only compared by sound.
+      if (isSwapped(word, entry.key)) sound = Math.max(sound, PRODUCT_SOUND - TYPO_PENALTY)
       if (sound > text) offer(entry, 'sound', sound)
     }
     for (const entry of nativeNames.values()) {

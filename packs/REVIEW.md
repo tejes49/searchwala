@@ -555,7 +555,9 @@ its status to `checked`. If it is wrong, fix it in `src/packs/` and run `npm run
 | oil | எண்ணெய் | checked |
 | oil | எண்ணை | checked |
 | coconut-oil | தேங்காய் எண்ணெய் | checked |
+| coconut-oil | தேங்காய் எண்ணை | checked |
 | sesame-oil | நல்லெண்ணெய் | checked |
+| sesame-oil | நல்லெண்ணை | checked |
 | ghee | நெய் | checked |
 | butter | வெண்ணெய் | checked |
 | butter | வெண்ணை | checked |

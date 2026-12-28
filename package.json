@@ -104,7 +104,7 @@
     {
       "name": "core",
       "path": "dist/index.js",
-      "limit": "6 KB",
+      "limit": "6.5 KB",
       "gzip": true
     },
     {

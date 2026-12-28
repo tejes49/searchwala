@@ -35,7 +35,7 @@ search('vengaayam')
 // [{ item: { name: 'Fresh Onion 1 kg' }, score: 0.98, via: 'meaning', matched: 'வெங்காயம்' }]
 ```
 
-It has no dependencies. The core is under 6 KB (minified and gzipped), the grocery pack is under 10 KB and the construction pack is under 5 KB. TypeScript types are included.
+It has no dependencies. The core is about 6.1 KB (minified and gzipped), the grocery pack is under 10 KB and the construction pack is under 5 KB. TypeScript types are included.
 
 ## How it works
 
@@ -45,7 +45,7 @@ A query can match a product in three ways, strongest first:
 |---|---|---|
 | `text` | `onion` → Onion | The same word, its plural, or the start of the word |
 | `meaning` | `pyaaz` → Onion | It sounds like प्याज, which the grocery pack links to "onion" |
-| `sound` | `koppar` → Copper Wire | It sounds like a word in the product name |
+| `sound` | `koppar` → Copper Wire | It sounds like a word in the product name, or is that word with two neighbouring letters swapped (`onoin`) |
 
 People spell Indian words in English letters in many ways. searchwala turns each word into a list of sounds, so `vengayam`, `vengaayam` and `வெங்காயம்` come out the same. That is why a pack usually needs only one spelling of each word.
 
@@ -148,7 +148,7 @@ One spelling for each language is usually enough. Add a second one only when peo
 
 | Language | Code | Pack words | Checked by a native speaker |
 | --- | --- | --- | --- |
-| Tamil | `ta` | 237 | 236 of 237 |
+| Tamil | `ta` | 239 | 238 of 239 |
 | Hindi | `hi` | 207 | none yet |
 | Marathi | `mr` | 135 | none yet |
 | Telugu | `te` | 148 | none yet |
@@ -205,7 +205,12 @@ If your customers search only in English, use one of them. They have more featur
 
 ### Speed
 
-With 5,000 generated products and all 8 languages, a search takes about 2 ms (median) on a laptop with an Intel Core i7-1360P, and the slowest 5% take 7 ms or more. Building the index takes about 0.2 seconds. In a browser with the CPU slowed down 4 times, to be closer to a phone, the median is about 11 ms and the index takes about 0.7 seconds.
+We measured with 5,000 generated products and all 8 languages, on a laptop with an Intel Core i7-1360P. The same code ran about four times faster on some days than on others, so here are our fastest and slowest runs:
+
+| Where | Search (median) | Slowest 5% of searches | Building the index |
+|---|---|---|---|
+| Node | 0.6 to 2.2 ms | from 1.8 to 7.1 ms | 0.03 to 0.23 seconds |
+| Browser, CPU slowed down 4 times to be closer to a phone | 2.2 to 11.1 ms | from 8.0 to 35.9 ms | 0.13 to 0.70 seconds |
 
 ### Run the tests yourself
 
@@ -216,11 +221,18 @@ npm run bench:speed    # speed
 npm run bench:slow     # speed in Edge or Chrome with a slower CPU
 ```
 
-The tables above are written by `npm run readme`.
+The accuracy, comparison, threshold and language tables, and the first table on this page, are written by `npm run readme`.
 
 ## Known limits
 
 - **Some words really do sound the same.** With all languages on, `charger` finds jaggery, because it sounds like ശർക്കര, and `bandage` finds okra, because it sounds like బెండకాయ.
+- **A few everyday words match by accident.** With Tamil or Hindi on, `shampoo` finds fennel, because it sounds like சோம்பு and सौंफ. With Hindi on, `saree` finds steel rod, because it sounds like सरिया. If your customers type such words, skip your own list before you search:
+
+  ```js
+  const skip = new Set(['saree', 'shampoo'])
+  const results = skip.has(query.trim().toLowerCase()) ? [] : search(query)
+  ```
+
 - **Short words are risky.** They have few sounds to compare, so `comb` finds கம்பி (steel rod).
 - **Packs know only what is in them.** If a concept is missing, only text and sound can match.
 - **English words borrowed into Tamil still match by sound.** பெயிண்ட் finds "Nail Paint" as well as wall paint.

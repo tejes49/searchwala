@@ -92,7 +92,10 @@ export const MIN_SIMILARITY = 0.86
 export const EXTRA_FOR_ONE_CONSONANT = 0.06
 export const EXTRA_FOR_TWO_CONSONANTS = 0.03
 
-/** Spelling mistakes allowed in the English names of a pack: none below 4 letters, 1, then 2. */
+/**
+ * Spelling mistakes allowed in the English names of a pack: none below 4 letters, 1, then 2.
+ * Two swapped letters in a product's own word also need at least 4 letters.
+ */
 export const ONE_TYPO_FROM = 4
 export const TWO_TYPOS_FROM = 9
 
@@ -110,7 +113,7 @@ export const MEANING_SAME = 0.99
 export const MEANING_SOUND = 0.98
 /** Multiplies the similarity to a word of the product. Below the packs, which are checked words. */
 export const PRODUCT_SOUND = 0.95
-/** Taken off for each spelling mistake in an English pack name. */
+/** Taken off for each spelling mistake in an English word. */
 export const TYPO_PENALTY = 0.04
 
 /** Weight of packing words (load, box) beside 1 for others: enough to break ties, no more. */
