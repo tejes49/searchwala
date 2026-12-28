@@ -73,6 +73,7 @@
     "format": "biome check --write .",
     "typecheck": "tsc --noEmit",
     "bench": "tsdown --log-level error && node bench/accuracy.mjs",
+    "review": "tsdown --log-level error && node scripts/review.mjs",
     "check:package": "publint --strict && attw --pack . --profile node16",
     "check": "npm run lint && npm run typecheck && npm run test && npm run build && npm run check:package"
   },
