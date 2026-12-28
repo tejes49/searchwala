@@ -18,39 +18,52 @@ export function sameWord(a: string, b: string): boolean {
   return wordForms(a).some((form) => formsOfB.includes(form))
 }
 
-/** Whether the words of a phrase appear side by side, as whole words. */
-function hasPhrase(text: readonly string[], phrase: readonly string[]): boolean {
-  if (phrase.length === 0) return false
-  return text.some((_, start) =>
-    phrase.every((word, i) => {
-      const found = text[start + i]
-      return found !== undefined && sameWord(found, word)
-    }),
-  )
-}
-
-/** A concept with its names already split into words. */
-export type PreparedConcept = {
-  /** English names. They are both linked to products and searchable. */
-  english: string[][]
-  /** Names in every language of the pack, used to link products named in an Indian script. */
-  native: string[][]
-  not: string[][]
-}
-
-const split = (names: readonly string[] = []): string[][] =>
-  names.map((name) => tokenize(name).words)
-
-export function prepareConcept(concept: Concept): PreparedConcept {
-  const { id: _id, en, not, ...names } = concept
-  return { english: split(en), native: split(Object.values(names).flat()), not: split(not) }
-}
+/** A name of a concept. `blocks` is for the `not` list. */
+type Phrase = { concept: number; words: string[]; blocks: boolean }
 
 /**
- * Whether a product is about a concept. `texts` holds the words of each searched field.
- * Whole words only, so a "Sandal" is never linked to "sand".
+ * Prepares the concepts and returns a function that says which ones a product is about, by their
+ * position. It is given the words of each searched field. Only whole words count, so a "Sandal"
+ * is never linked to "sand".
  */
-export function isLinked(texts: readonly string[][], concept: PreparedConcept): boolean {
-  const has = (phrase: string[]): boolean => texts.some((text) => hasPhrase(text, phrase))
-  return (concept.english.some(has) || concept.native.some(has)) && !concept.not.some(has)
+export function createLinker(
+  concepts: readonly Concept[],
+): (texts: readonly string[][]) => number[] {
+  // Phrases by every form of their first word, so a product only looks at those that can fit.
+  const phrases = new Map<string, Phrase[]>()
+  const add = (concept: number, names: readonly string[], blocks: boolean): void => {
+    for (const name of names) {
+      const { words } = tokenize(name)
+      for (const form of wordForms(words[0] ?? '')) {
+        if (!form) continue
+        const list = phrases.get(form)
+        if (list) list.push({ concept, words, blocks })
+        else phrases.set(form, [{ concept, words, blocks }])
+      }
+    }
+  }
+  concepts.forEach(({ id: _id, en, not = [], ...native }, concept) => {
+    // Names in every language of the pack, so products named in an Indian script link too.
+    add(concept, [...en, ...Object.values(native).flat()], false)
+    add(concept, not, true)
+  })
+
+  return (texts) => {
+    const linked = new Set<number>()
+    const blocked = new Set<number>()
+    for (const text of texts) {
+      text.forEach((word, start) => {
+        for (const form of wordForms(word)) {
+          for (const { concept, words, blocks } of phrases.get(form) ?? []) {
+            const fits = words.every((expected, i) => {
+              const found = text[start + i]
+              return i === 0 || (found !== undefined && sameWord(found, expected))
+            })
+            if (fits) (blocks ? blocked : linked).add(concept)
+          }
+        }
+      })
+    }
+    return [...linked].filter((concept) => !blocked.has(concept)).sort((a, b) => a - b)
+  }
 }

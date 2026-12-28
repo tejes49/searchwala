@@ -73,16 +73,43 @@
     "format": "biome check --write .",
     "typecheck": "tsc --noEmit",
     "bench": "tsdown --log-level error && node bench/accuracy.mjs",
+    "bench:speed": "tsdown --log-level error && node bench/speed.mjs",
+    "bench:slow": "tsdown --log-level error && node bench/slow-cpu.mjs",
     "review": "tsdown --log-level error && node scripts/review.mjs",
+    "size": "size-limit",
     "check:package": "publint --strict && attw --pack . --profile node16",
-    "check": "npm run lint && npm run typecheck && npm run test && npm run build && npm run check:package"
+    "check:install": "node scripts/test-package.mjs",
+    "check:speed": "node bench/speed.mjs --check",
+    "check": "npm run lint && npm run typecheck && npm run test && npm run build && npm run size && npm run check:package && npm run check:install && npm run check:speed"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.6",
     "@biomejs/biome": "^2.6.12",
+    "@size-limit/preset-small-lib": "^14.3.0",
     "publint": "^0.3.25",
+    "size-limit": "^14.3.0",
     "tsdown": "^0.23.13",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
-  }
+  },
+  "size-limit": [
+    {
+      "name": "core",
+      "path": "dist/index.js",
+      "limit": "6 KB",
+      "gzip": true
+    },
+    {
+      "name": "grocery pack",
+      "path": "dist/packs/grocery.js",
+      "limit": "10 KB",
+      "gzip": true
+    },
+    {
+      "name": "construction pack",
+      "path": "dist/packs/construction.js",
+      "limit": "5 KB",
+      "gzip": true
+    }
+  ]
 }

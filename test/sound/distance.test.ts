@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
-import { listen, similarity } from '../../src/sound'
+import { listen, prepare, similarity } from '../../src/sound'
 
-const score = (a: string, b: string) => similarity(listen(a), listen(b))
+const score = (a: string, b: string) => similarity(prepare(listen(a)), prepare(listen(b)))
 
 describe('similarity', () => {
   test('the same word in two scripts scores 1', () => {
