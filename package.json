@@ -1,0 +1,87 @@
+{
+  "name": "searchwala",
+  "version": "0.1.0",
+  "description": "Search that understands how India types. Finds \"Fresh Onion\" from vengayam, வெங்காயம், pyaaz or kanda.",
+  "keywords": [
+    "search",
+    "india",
+    "transliteration",
+    "phonetic",
+    "fuzzy-search",
+    "tamil",
+    "hindi",
+    "tanglish",
+    "hinglish"
+  ],
+  "license": "MIT",
+  "author": "tejes49",
+  "homepage": "https://github.com/tejes49/searchwala#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tejes49/searchwala.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tejes49/searchwala/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./packs/grocery": {
+      "import": {
+        "types": "./dist/packs/grocery.d.ts",
+        "default": "./dist/packs/grocery.js"
+      },
+      "require": {
+        "types": "./dist/packs/grocery.d.cts",
+        "default": "./dist/packs/grocery.cjs"
+      }
+    },
+    "./packs/construction": {
+      "import": {
+        "types": "./dist/packs/construction.d.ts",
+        "default": "./dist/packs/construction.js"
+      },
+      "require": {
+        "types": "./dist/packs/construction.d.cts",
+        "default": "./dist/packs/construction.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "test": "node scripts/test.mjs",
+    "lint": "biome check --error-on-warnings .",
+    "format": "biome check --write .",
+    "typecheck": "tsc --noEmit",
+    "bench": "node prototype/bench.mjs",
+    "check:package": "publint --strict && attw --pack . --profile node16",
+    "check": "npm run lint && npm run typecheck && npm run test && npm run build && npm run check:package"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@biomejs/biome": "^2.6.12",
+    "publint": "^0.3.25",
+    "tsdown": "^0.23.13",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

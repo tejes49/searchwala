@@ -1,0 +1,478 @@
+{
+ "regional": [
+  {
+   "q": "vengayam",
+   "id": 0
+  },
+  {
+   "q": "vengaayam",
+   "id": 0
+  },
+  {
+   "q": "pyaaz",
+   "id": 0
+  },
+  {
+   "q": "pyaj",
+   "id": 0
+  },
+  {
+   "q": "piyaj",
+   "id": 0
+  },
+  {
+   "q": "kanda",
+   "id": 0
+  },
+  {
+   "q": "ullipaya",
+   "id": 0
+  },
+  {
+   "q": "eerulli",
+   "id": 0
+  },
+  {
+   "q": "savala",
+   "id": 0
+  },
+  {
+   "q": "வெங்காயம்",
+   "id": 0
+  },
+  {
+   "q": "प्याज",
+   "id": 0
+  },
+  {
+   "q": "ಈರುಳ್ಳಿ",
+   "id": 0
+  },
+  {
+   "q": "thakkali",
+   "id": 1
+  },
+  {
+   "q": "takkali",
+   "id": 1
+  },
+  {
+   "q": "tamatar",
+   "id": 1
+  },
+  {
+   "q": "tamater",
+   "id": 1
+  },
+  {
+   "q": "tamaata",
+   "id": 1
+  },
+  {
+   "q": "aloo",
+   "id": 2
+  },
+  {
+   "q": "alu",
+   "id": 2
+  },
+  {
+   "q": "batata",
+   "id": 2
+  },
+  {
+   "q": "urulaikilangu",
+   "id": 2
+  },
+  {
+   "q": "urulaikizhangu",
+   "id": 2
+  },
+  {
+   "q": "haldi",
+   "id": 3
+  },
+  {
+   "q": "manjal",
+   "id": 3
+  },
+  {
+   "q": "pasupu",
+   "id": 3
+  },
+  {
+   "q": "holud",
+   "id": 3
+  },
+  {
+   "q": "kothamalli",
+   "id": 4
+  },
+  {
+   "q": "kottamalli",
+   "id": 4
+  },
+  {
+   "q": "dhaniya",
+   "id": 4
+  },
+  {
+   "q": "dania",
+   "id": 4
+  },
+  {
+   "q": "kothimeera",
+   "id": 4
+  },
+  {
+   "q": "jeera",
+   "id": 5
+  },
+  {
+   "q": "zeera",
+   "id": 5
+  },
+  {
+   "q": "seeragam",
+   "id": 5
+  },
+  {
+   "q": "jeerakam",
+   "id": 5
+  },
+  {
+   "q": "namak",
+   "id": 6
+  },
+  {
+   "q": "uppu",
+   "id": 6
+  },
+  {
+   "q": "cheeni",
+   "id": 7
+  },
+  {
+   "q": "chini",
+   "id": 7
+  },
+  {
+   "q": "sakkarai",
+   "id": 7
+  },
+  {
+   "q": "chakkera",
+   "id": 7
+  },
+  {
+   "q": "doodh",
+   "id": 8
+  },
+  {
+   "q": "dudh",
+   "id": 8
+  },
+  {
+   "q": "paal",
+   "id": 8
+  },
+  {
+   "q": "dahi",
+   "id": 9
+  },
+  {
+   "q": "thayir",
+   "id": 9
+  },
+  {
+   "q": "tayir",
+   "id": 9
+  },
+  {
+   "q": "perugu",
+   "id": 9
+  },
+  {
+   "q": "mosaru",
+   "id": 9
+  },
+  {
+   "q": "chawal",
+   "id": 10
+  },
+  {
+   "q": "arisi",
+   "id": 10
+  },
+  {
+   "q": "biyyam",
+   "id": 10
+  },
+  {
+   "q": "akki",
+   "id": 10
+  },
+  {
+   "q": "bhindi",
+   "id": 11
+  },
+  {
+   "q": "vendakkai",
+   "id": 11
+  },
+  {
+   "q": "vendaikkai",
+   "id": 11
+  },
+  {
+   "q": "bendakaya",
+   "id": 11
+  },
+  {
+   "q": "baingan",
+   "id": 12
+  },
+  {
+   "q": "kathirikai",
+   "id": 12
+  },
+  {
+   "q": "kathrikkai",
+   "id": 12
+  },
+  {
+   "q": "vankaya",
+   "id": 12
+  },
+  {
+   "q": "vaangi",
+   "id": 12
+  },
+  {
+   "q": "lahsun",
+   "id": 13
+  },
+  {
+   "q": "lasun",
+   "id": 13
+  },
+  {
+   "q": "poondu",
+   "id": 13
+  },
+  {
+   "q": "vellulli",
+   "id": 13
+  },
+  {
+   "q": "adrak",
+   "id": 14
+  },
+  {
+   "q": "inji",
+   "id": 14
+  },
+  {
+   "q": "allam",
+   "id": 14
+  },
+  {
+   "q": "nariyal",
+   "id": 15
+  },
+  {
+   "q": "thengai",
+   "id": 15
+  },
+  {
+   "q": "tengai",
+   "id": 15
+  },
+  {
+   "q": "kobbari",
+   "id": 15
+  },
+  {
+   "q": "mirchi",
+   "id": 16
+  },
+  {
+   "q": "milagai",
+   "id": 16
+  },
+  {
+   "q": "mulaku",
+   "id": 16
+  },
+  {
+   "q": "மிளகாய்",
+   "id": 16
+  },
+  {
+   "q": "gud",
+   "id": 17
+  },
+  {
+   "q": "vellam",
+   "id": 17
+  },
+  {
+   "q": "bellam",
+   "id": 17
+  },
+  {
+   "q": "imli",
+   "id": 18
+  },
+  {
+   "q": "puli",
+   "id": 18
+  },
+  {
+   "q": "manal",
+   "id": 19
+  },
+  {
+   "q": "manel",
+   "id": 19
+  },
+  {
+   "q": "reti",
+   "id": 19
+  },
+  {
+   "q": "baalu",
+   "id": 19
+  },
+  {
+   "q": "மணல்",
+   "id": 19
+  },
+  {
+   "q": "sengal",
+   "id": 20
+  },
+  {
+   "q": "chengal",
+   "id": 20
+  },
+  {
+   "q": "eent",
+   "id": 20
+  },
+  {
+   "q": "ittige",
+   "id": 20
+  },
+  {
+   "q": "செங்கல்",
+   "id": 20
+  },
+  {
+   "q": "simint",
+   "id": 21
+  },
+  {
+   "q": "cement",
+   "id": 21
+  },
+  {
+   "q": "siment",
+   "id": 21
+  },
+  {
+   "q": "சிமெண்ட்",
+   "id": 21
+  },
+  {
+   "q": "sariya",
+   "id": 22
+  },
+  {
+   "q": "saria",
+   "id": 22
+  },
+  {
+   "q": "kambi",
+   "id": 22
+  },
+  {
+   "q": "jalli",
+   "id": 23
+  },
+  {
+   "q": "gitti",
+   "id": 23
+  },
+  {
+   "q": "kankara",
+   "id": 23
+  },
+  {
+   "q": "aani",
+   "id": 24
+  },
+  {
+   "q": "keel",
+   "id": 24
+  },
+  {
+   "q": "sunnambu",
+   "id": 25
+  },
+  {
+   "q": "chunnambu",
+   "id": 25
+  },
+  {
+   "q": "chuna",
+   "id": 25
+  },
+  {
+   "q": "peint",
+   "id": 26
+  }
+ ],
+ "unrelated": [
+  "laptop",
+  "shampoo",
+  "mobile",
+  "charger",
+  "notebook",
+  "umbrella",
+  "toothpaste",
+  "helmet",
+  "jeans",
+  "battery",
+  "keyboard",
+  "perfume",
+  "sandals",
+  "bicycle",
+  "television",
+  "headphone",
+  "blanket",
+  "curtain",
+  "mattress",
+  "wallet",
+  "necklace",
+  "sunglasses",
+  "camera",
+  "printer",
+  "mouse",
+  "speaker",
+  "lipstick",
+  "sofa",
+  "mirror",
+  "bucket",
+  "broom",
+  "candle",
+  "balloon",
+  "football",
+  "cricket",
+  "guitar",
+  "medicine",
+  "bandage",
+  "thermometer",
+  "diaper"
+ ]
+}
