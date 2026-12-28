@@ -266,7 +266,7 @@ You prepare, I publish.
   2. `npm login`
   3. `npm publish --access public`
 - [x] After I confirm, install it from npm in an empty folder and test it
-- [ ] Tag `v0.1.0`, push the tag and create the GitHub release
+- [x] Tag `v0.1.0`, push the tag and create the GitHub release
 - [ ] Add `.github/workflows/publish.yml` for later versions using npm **trusted publishing** (no tokens stored). It needs `id-token: write` and npm 11.5.1 or newer. The package must already exist on npm, so the first release is manual. Walk me through the settings page and check the current npm docs first.
 
 ### Phase 7: Use it in BuildKart
