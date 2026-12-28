@@ -72,7 +72,7 @@
     "lint": "biome check --error-on-warnings .",
     "format": "biome check --write .",
     "typecheck": "tsc --noEmit",
-    "bench": "node prototype/bench.mjs",
+    "bench": "tsdown --log-level error && node bench/accuracy.mjs",
     "check:package": "publint --strict && attw --pack . --profile node16",
     "check": "npm run lint && npm run typecheck && npm run test && npm run build && npm run check:package"
   },

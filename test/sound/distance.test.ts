@@ -41,3 +41,22 @@ describe('similarity', () => {
     expect(score('123', 'a')).toBe(0)
   })
 })
+
+describe('"ye" at the start of a word', () => {
+  test.each([
+    ['yennai', 'எண்ணெய்', 0.85],
+    ['yelumichai', 'எலுமிச்சை', 0.95],
+  ])('%s matches %s', (typed, word, least) => {
+    expect(score(typed, word)).toBeGreaterThanOrEqual(least)
+  })
+
+  test('costs almost nothing, whichever word has the y', () => {
+    expect(score('yelumichai', 'elumichai')).toBeGreaterThan(0.98)
+    expect(score('elumichai', 'yelumichai')).toBeGreaterThan(0.98)
+  })
+
+  test('a y elsewhere, or before another vowel, still costs', () => {
+    expect(score('yaani', 'aani')).toBeLessThan(0.9)
+    expect(score('kyeru', 'keru')).toBeLessThan(0.95)
+  })
+})

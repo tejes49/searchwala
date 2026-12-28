@@ -181,7 +181,7 @@ Publish only `dist`, `README.md` and `LICENSE`, using the `files` field.
 
 **Done when:** all tests pass and I have looked over a printed list of about 30 Tamil words with their sounds.
 
-### Phase 2: Search and packs
+### Phase 2A: Search
 
 - [ ] `tokenize.ts`: split on spaces and punctuation; keep Indian vowel signs attached to their letter; separate numbers from units (`12mm` → `12`, `mm`)
 - [ ] `createSearch` with the text, meaning and sound layers
@@ -189,7 +189,14 @@ Publish only `dist`, `README.md` and `LICENSE`, using the `files` field.
 - [ ] Products named in an Indian script also link to concepts, so `onion` finds a product called வெங்காயம்
 - [ ] Queries with several words: `red brick`, `pachai milagai`, `vengayam 1 kg`, `12mm kambi`. Score each word, and also try neighbouring words joined together, because people write `kothamalli` and `kothu malli`. Products matching more of the words rank higher.
 - [ ] Sizes and numbers only adjust the ranking. `1 kg` alone must not match every product.
-- [ ] **Grocery pack:** move over the prototype concepts, then grow to about 100
+- [ ] Move the 29 prototype concepts into the grocery and construction packs
+
+**Done when:** accuracy on both query files is at least the baseline, measured with the new search.
+
+### Phase 2B: Packs
+
+- [ ] **Grocery pack:** grow to about 100 concepts, including betel leaf
+- [ ] Spoken forms go in the packs, not the sound engine: சக்கரை for sugar, வெத்தலை for betel leaf
 - [ ] **Construction pack:** about 60 concepts, such as sand, M-sand, P-sand, brick, cement, steel rod, gravel, tile, paint, pipe, wire, plywood, nail
 - [ ] For construction words, my Hugging Face dataset `tejes49/construction-orders-tanglish` is a source. Ask me for the file. Use it only to find vocabulary and don't copy order messages into the package.
 - [ ] Pack tests: no duplicate ids, every word is in the right script for its language, and no two concepts in a pack share a word unless it is listed as a known clash

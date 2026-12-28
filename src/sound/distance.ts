@@ -49,6 +49,16 @@ function gapCost(sound: Sound): number {
   return 1
 }
 
+/** Tamil speakers often type a "y" before a word that starts with "e": yennai for எண்ணெய். */
+const LEADING_Y = 0.05
+
+/** The cost of each sound of a word when the other word doesn't have it. */
+function gapCosts(word: readonly Sound[]): number[] {
+  const costs = word.map(gapCost)
+  if (word[0] === 'Y' && word[1] === 'e') costs[0] = LEADING_Y
+  return costs
+}
+
 /** How much a word has to say. Consonants carry more than vowels. */
 function weight(word: readonly Sound[]): number {
   return word.reduce((sum, sound) => sum + (isVowel(sound) ? 0.35 : 1), 0)
@@ -59,17 +69,19 @@ export function similarity(a: readonly Sound[], b: readonly Sound[]): number {
   if (a.length === 0 || b.length === 0) return 0
 
   // Weighted edit distance, keeping only two rows of the table.
+  const gapsA = gapCosts(a)
+  const gapsB = gapCosts(b)
   let previous = [0]
-  for (const [j, sound] of b.entries()) previous.push((previous[j] as number) + gapCost(sound))
+  for (const [j, gap] of gapsB.entries()) previous.push((previous[j] as number) + gap)
 
-  for (const soundA of a) {
-    const gapA = gapCost(soundA)
+  for (const [i, soundA] of a.entries()) {
+    const gapA = gapsA[i] as number
     const current = [(previous[0] as number) + gapA]
     for (const [j, soundB] of b.entries()) {
       current.push(
         Math.min(
           (previous[j + 1] as number) + gapA,
-          (current[j] as number) + gapCost(soundB),
+          (current[j] as number) + (gapsB[j] as number),
           (previous[j] as number) + swapCost(soundA, soundB),
         ),
       )

@@ -1,4 +1,63 @@
 import type { Pack } from '../types'
 
-// Words are added in Phase 2.
-export const construction: Pack = { name: 'construction', concepts: [] }
+export const construction: Pack = {
+  name: 'construction',
+  concepts: [
+    {
+      id: 'sand',
+      en: ['sand'],
+      hi: ['रेत', 'बालू'],
+      ta: ['மணல்'],
+      te: ['ఇసుక'],
+      kn: ['ಮರಳು'],
+      ml: ['മണൽ'],
+      bn: ['বালি'],
+    },
+    {
+      id: 'brick',
+      en: ['brick'],
+      hi: ['ईंट'],
+      ta: ['செங்கல்'],
+      te: ['ఇటుక'],
+      kn: ['ಇಟ್ಟಿಗೆ'],
+      ml: ['ഇഷ്ടിക'],
+      bn: ['ইট'],
+    },
+    {
+      id: 'cement',
+      en: ['cement'],
+      hi: ['सीमेंट'],
+      ta: ['சிமெண்ட்'],
+      te: ['సిమెంట్'],
+      kn: ['ಸಿಮೆಂಟ್'],
+      ml: ['സിമന്റ്'],
+      bn: ['সিমেন্ট'],
+    },
+    { id: 'steel-rod', en: ['steel rod'], hi: ['सरिया'], ta: ['கம்பி'], kn: ['ಕಂಬಿ'], ml: ['കമ്പി'] },
+    { id: 'gravel', en: ['gravel'], hi: ['गिट्टी'], ta: ['ஜல்லி'], te: ['కంకర'], kn: ['ಜಲ್ಲಿ'] },
+    {
+      id: 'nail',
+      en: ['nail'],
+      not: ['nail polish', 'nail cutter'],
+      hi: ['कील'],
+      ta: ['ஆணி'],
+      te: ['మేకు'],
+      kn: ['ಮೊಳೆ'],
+      ml: ['ആണി'],
+      bn: ['পেরেক'],
+    },
+    {
+      id: 'lime',
+      en: ['lime'],
+      hi: ['चूना'],
+      ta: ['சுண்ணாம்பு'],
+      te: ['సున్నం'],
+      kn: ['ಸುಣ್ಣ'],
+      ml: ['ചുണ്ണാമ്പ്'],
+      bn: ['চুন'],
+    },
+    { id: 'paint', en: ['paint'], hi: ['पेंट'], ta: ['பெயிண்ட்'] },
+    { id: 'wire', en: ['wire'], hi: ['तार'], ta: ['ஒயர்'] },
+    { id: 'pipe', en: ['pipe'], hi: ['पाइप'], ta: ['குழாய்'] },
+  ],
+}

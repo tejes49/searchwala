@@ -13,3 +13,24 @@ export type Concept = {
 
 /** A vocabulary list for one kind of shop. */
 export type Pack = { name: string; concepts: Concept[] }
+
+export type SearchOptions = {
+  /** Product fields to search. Dot paths such as `details.name` and lists of strings work too. */
+  keys: readonly string[]
+  /** The languages your customers speak. Packs only answer in these, and in English. */
+  languages: readonly LanguageCode[]
+  /** Vocabulary packs, such as `grocery` from `searchwala/packs/grocery`. */
+  packs?: readonly Pack[]
+}
+
+export type SearchResult<T> = {
+  item: T
+  /** From 0 to 1. Higher is better. */
+  score: number
+  /** What matched: the word itself, a pack word, or a product word that sounds alike. */
+  via: 'text' | 'meaning' | 'sound'
+  /** The product word or pack word that caused the match. */
+  matched: string
+}
+
+export type SearchFunction<T> = (query: string, options?: { limit?: number }) => SearchResult<T>[]
