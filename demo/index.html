@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>searchwala demo</title>
+    <meta name="description" content="Try a product search that understands Indian words typed in any script or in English letters." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23123c69'/><circle cx='14' cy='14' r='6.5' fill='none' stroke='%23ffc53d' stroke-width='3.5'/><path d='M19 19l7 7' stroke='%23ffc53d' stroke-width='3.5' stroke-linecap='round'/></svg>" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <p class="name">searchwala</p>
+        <h1>Search a shop the way you say it</h1>
+        <search>
+          <form id="form">
+            <label for="query">Search in any Indian script or in English letters</label>
+            <input id="query" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />
+          </form>
+        </search>
+        <fieldset class="examples">
+          <legend id="examples-title">Tap to try</legend>
+          <div id="examples"></div>
+        </fieldset>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <p id="status" class="status" role="status"></p>
+      <div class="columns">
+        <section aria-labelledby="ours">
+          <h2 id="ours">searchwala</h2>
+          <ol id="our-results"></ol>
+        </section>
+        <section aria-labelledby="theirs">
+          <h2 id="theirs">Fuse.js</h2>
+          <ol id="their-results"></ol>
+        </section>
+      </div>
+      <p class="note">
+        Fuse.js is a good library for spelling mistakes, shown here with its default settings. It was
+        never made to know what <span lang="ta-Latn">vengaayam</span> means.
+      </p>
+
+      <fieldset>
+        <legend>Languages customers speak</legend>
+        <div id="languages" class="languages"></div>
+        <p class="note">
+          Turn on only what you need: more languages mean more accidental matches. Only the Tamil
+          words have been checked by a native speaker.
+        </p>
+      </fieldset>
+
+      <details>
+        <summary>See all <span id="count"></span> products in this sample shop</summary>
+        <ul id="catalogue"></ul>
+      </details>
+
+      <footer>
+        <a href="https://github.com/tejes49/searchwala">Code and guide on GitHub</a>
+        <a href="https://github.com/tejes49/searchwala/blob/main/CONTRIBUTING.md">Help check your language</a>
+      </footer>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

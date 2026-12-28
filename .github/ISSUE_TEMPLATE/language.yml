@@ -1,0 +1,53 @@
+name: Check or add a language
+description: Correct the words of a language you speak, or add new ones
+title: "Language: "
+labels: [language]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! The words are listed in [packs/REVIEW.md](https://github.com/tejes49/searchwala/blob/main/packs/REVIEW.md).
+        You can check a few words or all of them.
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options:
+        [
+          Tamil,
+          Hindi,
+          Marathi,
+          Telugu,
+          Kannada,
+          Malayalam,
+          Bengali,
+          Gujarati,
+          Punjabi,
+          Odia,
+          Another language,
+        ]
+    validations:
+      required: true
+  - type: dropdown
+    id: speaker
+    attributes:
+      label: Do you speak it at home or at work?
+      options: ["Yes, it is my first language", "Yes, I use it often", "I am learning it"]
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: Wrong words, and what people say instead
+      placeholder: "onion: the list says X, but people here say Y"
+  - type: textarea
+    id: right
+    attributes:
+      label: Words you checked that are right
+      placeholder: "All grocery words from onion to pepper"
+  - type: textarea
+    id: missing
+    attributes:
+      label: New words
+      description: The English name, the word in its own script, and how people type it in English letters.
+      placeholder: "onion - ਪਿਆਜ਼ - pyaaz"
