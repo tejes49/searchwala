@@ -1,0 +1,29 @@
+# Creates the GitHub release when a version tag is pushed, with the notes from CHANGELOG.md.
+# Push the tag only after the version is live on npm.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check that the tag is the version in package.json and is live on npm
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          test "$TAG" = "v$version"
+          npm view "searchwala@$version" version | grep -Fx "$version"
+      - name: Read the notes
+        run: |
+          awk -v title="## ${TAG#v} " 'index($0, "## ") == 1 { on = index($0, title) == 1; next } on' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md
+      - run: gh release create "$TAG" --verify-tag --title "$TAG" --notes-file notes.md

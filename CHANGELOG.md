@@ -2,7 +2,7 @@
 
 Changes to searchwala, newest first. Before 1.0, a new minor version (such as 0.2.0) may change the API.
 
-## 0.1.0 (not released yet)
+## 0.1.0 (2026-12-28)
 
 First version.
 

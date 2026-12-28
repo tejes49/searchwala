@@ -1,0 +1,37 @@
+# Sends a new version to npm's staging area. It isn't public until the owner approves it on
+# npmjs.com with two-factor authentication. No npm token is stored: npm trusts this file by its
+# name, so renaming it breaks publishing. Docs: https://docs.npmjs.com/trusted-publishers
+#
+# For a new version:
+#   1. Change the version in package.json and the lockfile (npm version 0.2.0 --no-git-tag-version),
+#      add it with its date to CHANGELOG.md, and push to main.
+#   2. Actions > publish > Run workflow.
+#   3. Approve it on npmjs.com, in the Staged Packages tab.
+#   4. Push the tag (git tag v0.2.0, then git push origin v0.2.0). release.yml makes the release.
+name: publish
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+  id-token: write # lets npm check that this workflow is the one it trusts
+
+concurrency:
+  group: publish
+
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false # never use a cache in a release build
+      # Staging needs npm 11.15 or newer.
+      - run: npm install --global npm@^11.15.0
+      - run: npm ci
+      - run: npm run check
+      - run: npm stage publish

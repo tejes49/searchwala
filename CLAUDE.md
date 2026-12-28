@@ -249,7 +249,7 @@ The blind set's misses were seen once while making the prototype, so describe it
 - [x] README opening: one sentence, the results table (query, Fuse.js, searchwala), install, and a 6-line example
 - [x] Then: options, packs, making your own pack, supported languages with their review status, accuracy and how it was measured, known limits
 - [x] `bench/compare.ts` produces the comparison with Fuse.js and MiniSearch. Be fair: say they are good libraries that were never designed for this.
-- [ ] Demo page in `demo/`, deployed to GitHub Pages: a search box, a sample catalogue, language switches, and a small label showing why each result matched. It must work well on a phone.
+- [x] Demo page in `demo/`, deployed to GitHub Pages: a search box, a sample catalogue, language switches, and a small label showing why each result matched. It must work well on a phone.
 - [x] `CONTRIBUTING.md` with a simple "add your language" guide and a matching issue template
 - [x] Credits: IFCT 2017 names come from the MIT-licensed `@ifct2017/descriptions` package
 
@@ -261,11 +261,11 @@ You prepare, I publish.
 
 - [x] `CHANGELOG.md`, clean `npm run check`, and `npm pack --dry-run` with the file list shown to me
 - [x] Check that the name `searchwala` is still free
-- [ ] Give me these steps and wait:
+- [x] Give me these steps and wait:
   1. Turn on two-factor authentication on npmjs.com
   2. `npm login`
   3. `npm publish --access public`
-- [ ] After I confirm, install it from npm in an empty folder and test it
+- [x] After I confirm, install it from npm in an empty folder and test it
 - [ ] Tag `v0.1.0`, push the tag and create the GitHub release
 - [ ] Add `.github/workflows/publish.yml` for later versions using npm **trusted publishing** (no tokens stored). It needs `id-token: write` and npm 11.5.1 or newer. The package must already exist on npm, so the first release is manual. Walk me through the settings page and check the current npm docs first.
 
