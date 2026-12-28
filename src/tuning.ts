@@ -83,11 +83,14 @@ export const VOWEL_WEIGHT = 0.35
 
 /* ---------- Deciding what counts as a match ---------- */
 
+/** How alike two words must sound. Shops can raise it with the `threshold` option. */
+export const MIN_SIMILARITY = 0.86
 /**
- * How alike two words must sound, by the number of consonants in the shorter one (1, 2, 3 or
- * more). Short words say little, so chance matches are common and they must fit better.
+ * Added to that when the shorter word has only one consonant, or only two. Short words say little,
+ * so chance matches are common and they must fit better.
  */
-export const MIN_SIMILARITY: readonly [number, number, number] = [0.92, 0.89, 0.86]
+export const EXTRA_FOR_ONE_CONSONANT = 0.06
+export const EXTRA_FOR_TWO_CONSONANTS = 0.03
 
 /** Spelling mistakes allowed in the English names of a pack: none below 4 letters, 1, then 2. */
 export const ONE_TYPO_FROM = 4

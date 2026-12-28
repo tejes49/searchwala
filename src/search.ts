@@ -4,6 +4,8 @@ import { countConsonants, type Heard, listen, similarity } from './sound'
 import { typos } from './spelling'
 import { isPacking, type Size, tokenize } from './tokenize'
 import {
+  EXTRA_FOR_ONE_CONSONANT,
+  EXTRA_FOR_TWO_CONSONANTS,
   HIDE_BELOW,
   MEANING_SAME,
   MEANING_SOUND,
@@ -39,6 +41,7 @@ type Entry = {
 export function createSearch<T>(products: readonly T[], options: SearchOptions): SearchFunction<T> {
   checkOptions(products, options)
   const items = [...products]
+  const { threshold = MIN_SIMILARITY } = options
 
   /** Words in the products themselves: the text and sound layers. */
   const productWords = new Map<string, Entry>()
@@ -94,7 +97,7 @@ export function createSearch<T>(products: readonly T[], options: SearchOptions):
     const soundsLike = (entry: Entry): number => {
       if (!wordSounds || !entry.sounds) return 0
       const score = similarity(wordSounds, entry.sounds)
-      return score >= minSimilarity(wordSounds, entry.sounds) ? score : 0
+      return score >= minSimilarity(wordSounds, entry.sounds, threshold) ? score : 0
     }
 
     for (const entry of productWords.values()) {
@@ -138,8 +141,8 @@ export function createSearch<T>(products: readonly T[], options: SearchOptions):
       ranked.push({ ...match, product, score: match.score * (1 - penalty) })
     }
     // In English the last word names the thing: "copper wire" is a wire, "wire nail" is a nail.
-    // Sorting is stable, so full ties keep the order of the catalogue.
-    ranked.sort((a, b) => b.score - a.score || a.wordsAfter - b.wordsAfter)
+    // Full ties keep the order of the catalogue.
+    ranked.sort((a, b) => b.score - a.score || a.wordsAfter - b.wordsAfter || a.product - b.product)
 
     const lowest = (ranked[0]?.score ?? 0) * HIDE_BELOW
     return ranked
@@ -182,17 +185,23 @@ function addEntry(
   entry.products.set(product, Math.min(wordsAfter, entry.products.get(product) ?? wordsAfter))
 }
 
-/** The sounds of a word, or nothing when it is too short to be compared by sound. */
+/**
+ * The sounds of a word, or nothing when it must match as text. That is for very short words, and
+ * for English letters without a vowel: TMT and PVC are read letter by letter, so their "sounds"
+ * mean nothing. Missing vowels cost little, so TMT would be close to టమాటా (tomato).
+ */
 function readSounds(word: string): Heard[] | undefined {
-  if (/^[a-z]{1,2}$/.test(word)) return undefined
+  if (/^([a-z]{1,2}|[b-df-hj-np-tv-z]+)$/.test(word)) return undefined
   const found = listen(word)
   return found.length > 1 ? found : undefined
 }
 
-function minSimilarity(a: readonly Heard[], b: readonly Heard[]): number {
-  const [one, two, more] = MIN_SIMILARITY
+function minSimilarity(a: readonly Heard[], b: readonly Heard[], threshold: number): number {
   const consonants = Math.min(countConsonants(a), countConsonants(b))
-  return consonants <= 1 ? one : consonants === 2 ? two : more
+  if (consonants > 2) return threshold
+  const extra = consonants === 2 ? EXTRA_FOR_TWO_CONSONANTS : EXTRA_FOR_ONE_CONSONANT
+  // The same sounds always match, however strict the shop is.
+  return Math.min(1, threshold + extra)
 }
 
 /** English pack names need the right spelling. By sound, "cricket" is close to "aggregate". */

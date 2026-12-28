@@ -43,6 +43,26 @@ describe('accuracy with all 8 pack languages', () => {
     expect(words.filter((q) => search(q).length > 0)).toEqual(KNOWN_LIMITS)
   })
 
+  // One product for every concept of both packs. Never raise these numbers.
+  test.each([
+    { name: 'all 8 languages', languages, most: 19 },
+    { name: 'ta and hi', languages: ['ta', 'hi'] as LanguageCode[], most: 12 },
+  ])('large shop, $name: at most $most unrelated words find something wrong', (shop) => {
+    const concepts = [...grocery.concepts, ...construction.concepts]
+    const names = concepts.flatMap((concept) => concept.en)
+    const find = createSearch(
+      concepts.map((concept) => ({ name: concept.en[0] })),
+      { keys: ['name'], languages: shop.languages, packs: [grocery, construction] },
+    )
+    const words = [...dev.unrelated, ...added.unrelatedTune, ...added.unrelatedHeldOut]
+    expect(words).toHaveLength(108)
+    // "bucket" is a product here, so it isn't unrelated.
+    const wrongWords = words.filter(
+      (q) => !names.includes(q) && find(q).some((result) => result.via !== 'text'),
+    )
+    expect(wrongWords.length).toBeLessThanOrEqual(shop.most)
+  })
+
   test.each(['reti', 'manal'])('%s finds M-Sand first', (query) => {
     expect(search(query)[0]?.item.name).toBe('M-Sand (1 unit)')
   })

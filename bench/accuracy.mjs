@@ -10,8 +10,9 @@ const dev = load('../prototype/queries-dev.json')
 const blind = load('../prototype/queries-blind.json')
 const added = load('./queries.json')
 
+const products = load('../prototype/products.json')
 const languages = (process.argv[2] ?? 'ta,hi,mr,te,kn,ml,bn,gu').split(',')
-const search = createSearch(load('../prototype/products.json'), {
+const search = createSearch(products, {
   keys: ['name'],
   languages,
   packs: [grocery, construction],
@@ -46,6 +47,46 @@ print('unrelated, no results', quiet(allUnrelated))
 print('  original 40', quiet(dev.unrelated))
 print('  new, used for tuning', quiet(added.unrelatedTune))
 print('  new, held out', quiet(added.unrelatedHeldOut))
+
+// A shop with one product for every concept of both packs, so there is far more to match by chance.
+const concepts = [...grocery.concepts, ...construction.concepts]
+const names = concepts.flatMap((concept) => concept.en)
+const largeShop = concepts.map((concept) => ({ name: concept.en[0] }))
+const findsWrong = (codes, threshold) => {
+  const find = createSearch(largeShop, {
+    keys: ['name'],
+    languages: codes,
+    packs: [grocery, construction],
+    ...(threshold && { threshold }),
+  })
+  // "bucket" is a product here, so it isn't unrelated.
+  return allUnrelated.filter((q) => !names.includes(q) && find(q).some(({ via }) => via !== 'text'))
+}
+const ALL = 'ta,hi,mr,te,kn,ml,bn,gu'.split(',')
+print(`\nlarge shop, ${largeShop.length} products`, 'unrelated words that find something wrong')
+print('  all 8 languages', `${findsWrong(ALL).length}/${allUnrelated.length}`)
+print('  ta,hi', `${findsWrong(['ta', 'hi']).length}/${allUnrelated.length}`)
+
+console.log('\nthreshold option, all 8 languages (ta,hi in brackets)')
+console.log('  value   large shop wrong   dev right first')
+for (const threshold of [0.86, 0.9, 0.93, 0.96]) {
+  const devRight = (codes) => {
+    const find = createSearch(products, {
+      keys: ['name'],
+      languages: codes,
+      packs: [grocery, construction],
+      threshold,
+    })
+    return dev.regional.filter(({ q, id }) => find(q)[0]?.item.id === id).length
+  }
+  const [all, two] = [ALL, ['ta', 'hi']].map((codes) => [
+    findsWrong(codes, threshold).length,
+    devRight(codes),
+  ])
+  console.log(
+    `  ${threshold.toFixed(2)}    ${`${all[0]} (${two[0]})`.padEnd(18)} ${all[1]}/108 (${two[1]}/108)`,
+  )
+}
 
 const wrong = (queries) =>
   queries

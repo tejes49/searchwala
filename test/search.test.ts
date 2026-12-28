@@ -80,6 +80,27 @@ describe('concept linking', () => {
   })
 })
 
+describe('letters without vowels are read one by one', () => {
+  const find = createSearch(named('TMT Bar', 'PVC Pipe', 'OPC Cement', 'Tomato'), {
+    keys: ['name'],
+    languages: ['ta', 'te'],
+    packs,
+  })
+
+  test.each(['tamaata', 'tamatta'])('%s finds only the tomato', (query) => {
+    expect(find(query).map((result) => result.item.name)).toEqual(['Tomato'])
+  })
+
+  test('paavakkai does not find PVC', () => {
+    expect(find('paavakkai')).toEqual([])
+  })
+
+  test.each(['tmt', 'pvc', 'opc'])('%s still matches as text', (query) => {
+    expect(find(query)).toHaveLength(1)
+    expect(find(query)[0]).toMatchObject({ via: 'text', matched: query, score: 1 })
+  })
+})
+
 describe('English pack names', () => {
   const find = createSearch(named('Gravel 20 mm', 'வெங்காயம்'), {
     keys: ['name'],
@@ -218,6 +239,32 @@ describe('options', () => {
     expect(find('onion')).toHaveLength(10)
     expect(find('onion', { limit: 3 })).toHaveLength(3)
     expect(() => find('onion', { limit: 0 })).toThrow('`limit` must be 1 or more')
+  })
+
+  test('threshold makes matching by sound stricter', () => {
+    const make = (threshold: number) =>
+      createSearch(products, { keys: ['name'], languages: ['ta'], packs, threshold })
+    expect(make(0.86)('chengal')).toHaveLength(1)
+    expect(make(0.86)('simint')).toHaveLength(1)
+    expect(make(1)('simint')).toEqual([])
+    // Text, and words with exactly the same sounds, still match.
+    expect(make(1)('onion')).toHaveLength(1)
+    expect(make(1)('vengaayam')).toHaveLength(1)
+    for (const wrong of [0, 1.2, Number.NaN]) {
+      expect(() => make(wrong)).toThrow('`threshold` must be above 0')
+    }
+  })
+
+  test('full ties keep the order of the catalogue', () => {
+    const find = createSearch(named('Red Onion', 'Pink Onion', 'Big Onion'), {
+      keys: ['name'],
+      languages: [],
+    })
+    expect(find('onion').map((result) => result.item.name)).toEqual([
+      'Red Onion',
+      'Pink Onion',
+      'Big Onion',
+    ])
   })
 
   test('results keep the type of the products', () => {

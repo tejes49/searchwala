@@ -21,6 +21,11 @@ export type SearchOptions = {
   languages: readonly LanguageCode[]
   /** Vocabulary packs, such as `grocery` from `searchwala/packs/grocery`. */
   packs?: readonly Pack[]
+  /**
+   * How alike two words must sound to match, up to 1. The default is 0.86. A higher number gives
+   * fewer wrong results and misses more unusual spellings.
+   */
+  threshold?: number
 }
 
 export type SearchResult<T> = {
