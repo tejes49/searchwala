@@ -1,87 +1,93 @@
-import type { Sound } from './types'
+import {
+  CONSONANT_GAPS,
+  CONSONANT_WEIGHT,
+  D_FOR_FLAPPED_R,
+  DETAIL_COSTS,
+  GLIDE_FOR_I,
+  LEADING_Y_GAP,
+  LENGTH_COST,
+  M_FOR_NASAL_SIGN,
+  OTHER_GAP,
+  OTHER_SWAP,
+  SAME_DETAILS,
+  SWAP_COSTS,
+  VOWEL_GAPS,
+  VOWEL_WEIGHT,
+  Y_AFTER_GLIDE_GAP,
+  Z_FOR_ZH,
+} from '../tuning'
+import type { Heard, Sound, Vowel } from './types'
 
-const VOWELS = 'aeiou'
-const isVowel = (sound: Sound): boolean => VOWELS.includes(sound)
+const isVowel = (sound: Sound): sound is Vowel => 'aeiou'.includes(sound)
 
-/** Cost of swapping two sounds that people mix up. The order of the pair doesn't matter. */
-const SWAP_COSTS: Record<string, number> = {
-  // consonants
-  PV: 0.4,
-  NM: 0.35,
-  LR: 0.6,
-  ZS: 0,
-  ZL: 0.2, // Tamil ழ is written both "zh" and "z"
-  TR: 0.5,
-  KH: 0.4,
-  SH: 0.6,
-  ST: 0.7,
-  KS: 0.7,
-  // vowels
-  ei: 0.12,
-  ou: 0.12,
-  ae: 0.22,
-  ao: 0.22,
-  ai: 0.35,
-  au: 0.35,
-  iu: 0.4,
-  eo: 0.4,
-  eu: 0.4,
-  io: 0.4,
-  // y and v slide into the vowels next to them
-  Yi: 0.1,
-  Ye: 0.15,
-  Vu: 0.15,
-  Vo: 0.2,
-}
-const OTHER_SWAP = 1.2
-
-function swapCost(a: Sound, b: Sound): number {
-  if (a === b) return 0
-  return SWAP_COSTS[a + b] ?? SWAP_COSTS[b + a] ?? OTHER_SWAP
+export function countConsonants(word: readonly Heard[]): number {
+  return word.filter(({ sound }) => !isVowel(sound)).length
 }
 
-/** Cost of a sound that is in one word and missing from the other. */
-function gapCost(sound: Sound): number {
-  if (sound === 'a') return 0.1
-  if (isVowel(sound)) return 0.25
-  if (sound === 'H' || sound === 'Y') return 0.35
-  if (sound === 'N') return 0.6
-  return 1
+/** The fine detail: the same sound, but said a little differently. */
+function detailCost(a: Heard, b: Heard): number {
+  if (!a.detail || !b.detail || a.detail === b.detail) return 0
+  if (a.detail === 'flap' || b.detail === 'flap') return 0
+  if (a.detail === 'dot' || b.detail === 'dot') return 0
+  if (SAME_DETAILS.has(`${a.detail}/${b.detail}`)) return 0
+  if (isVowel(a.sound)) return a.detail === 'glide' || b.detail === 'glide' ? 0 : LENGTH_COST
+  return DETAIL_COSTS[a.sound] ?? 0
 }
 
-/** Tamil speakers often type a "y" before a word that starts with "e": yennai for எண்ணெய். */
-const LEADING_Y = 0.05
-
-/** The cost of each sound of a word when the other word doesn't have it. */
-function gapCosts(word: readonly Sound[]): number[] {
-  const costs = word.map(gapCost)
-  if (word[0] === 'Y' && word[1] === 'e') costs[0] = LEADING_Y
-  return costs
+function swapCost(a: Heard, b: Heard): number {
+  if (a.sound === b.sound) return detailCost(a, b)
+  const pair = a.sound + b.sound
+  if ((pair === 'ZL' || pair === 'LZ') && (a.detail === 'zh' || b.detail === 'zh')) return Z_FOR_ZH
+  if ((pair === 'TR' || pair === 'RT') && (a.detail === 'flap' || b.detail === 'flap')) {
+    return D_FOR_FLAPPED_R
+  }
+  if ((pair === 'NM' && a.detail === 'dot') || (pair === 'MN' && b.detail === 'dot')) {
+    return M_FOR_NASAL_SIGN
+  }
+  if ((pair === 'ei' && a.detail === 'glide') || (pair === 'ie' && b.detail === 'glide')) {
+    return GLIDE_FOR_I
+  }
+  const cost = SWAP_COSTS[pair] ?? SWAP_COSTS[b.sound + a.sound] ?? OTHER_SWAP
+  return pair === 'ZS' || pair === 'SZ' ? cost + detailCost(a, b) : cost
 }
 
-/** How much a word has to say. Consonants carry more than vowels. */
-function weight(word: readonly Sound[]): number {
-  return word.reduce((sum, sound) => sum + (isVowel(sound) ? 0.35 : 1), 0)
+/** The cost of `word[i]` when the other word, read up to `before`, doesn't have it. */
+function gapCost(word: readonly Heard[], i: number, before: Heard | undefined): number {
+  const { sound } = word[i] as Heard
+  if (isVowel(sound)) return VOWEL_GAPS[sound]
+  if (sound === 'Y') {
+    if (i === 0 && word[1]?.sound === 'e') return LEADING_Y_GAP
+    if (before?.detail === 'glide') return Y_AFTER_GLIDE_GAP
+  }
+  return CONSONANT_GAPS[sound] ?? OTHER_GAP
+}
+
+/** How much a word has to say. */
+function weight(word: readonly Heard[]): number {
+  return word.reduce(
+    (sum, { sound }) => sum + (isVowel(sound) ? VOWEL_WEIGHT : CONSONANT_WEIGHT),
+    0,
+  )
 }
 
 /** Compares two lists of sounds: 1 is the same, 0 is nothing alike. */
-export function similarity(a: readonly Sound[], b: readonly Sound[]): number {
+export function similarity(a: readonly Heard[], b: readonly Heard[]): number {
   if (a.length === 0 || b.length === 0) return 0
 
   // Weighted edit distance, keeping only two rows of the table.
-  const gapsA = gapCosts(a)
-  const gapsB = gapCosts(b)
   let previous = [0]
-  for (const [j, gap] of gapsB.entries()) previous.push((previous[j] as number) + gap)
-
-  for (const [i, soundA] of a.entries()) {
-    const gapA = gapsA[i] as number
-    const current = [(previous[0] as number) + gapA]
-    for (const [j, soundB] of b.entries()) {
+  for (let j = 0; j < b.length; j++) {
+    previous.push((previous[j] as number) + gapCost(b, j, undefined))
+  }
+  for (let i = 0; i < a.length; i++) {
+    const soundA = a[i] as Heard
+    const current = [(previous[0] as number) + gapCost(a, i, undefined)]
+    for (let j = 0; j < b.length; j++) {
+      const soundB = b[j] as Heard
       current.push(
         Math.min(
-          (previous[j + 1] as number) + gapA,
-          (current[j] as number) + (gapsB[j] as number),
+          (previous[j + 1] as number) + gapCost(a, i, soundB),
+          (current[j] as number) + gapCost(b, j, soundA),
           (previous[j] as number) + swapCost(soundA, soundB),
         ),
       )

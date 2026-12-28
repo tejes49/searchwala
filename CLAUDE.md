@@ -41,7 +41,7 @@ A query can match a product in three ways, strongest first:
 ```
 வெங்காயம்   → V e N K a Y a M
 vengaayam  → V e N K a Y a M     same
-vengayam   → V e N K e a M       very close
+vengayam   → V e N K a Y a M     same
 ```
 
 Nine Indian scripts (Devanagari, Bengali, Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam) follow nearly the same letter order in Unicode. So one offset table reads all nine, with a few exceptions per script. Two sound lists are compared with a weighted edit distance: changing a vowel costs little, changing a consonant costs a lot.

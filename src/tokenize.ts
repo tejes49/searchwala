@@ -50,6 +50,15 @@ const UNITS = new Map(
     nos: 'pc',
     unit: 'unit',
     units: 'unit',
+    sqmm: 'sqmm',
+    sqft: 'sqft',
+    cft: 'cft',
+    ton: 'ton',
+    tons: 'ton',
+    tonne: 'ton',
+    tonnes: 'ton',
+    டன்: 'ton',
+    टन: 'ton',
   }),
 )
 /** Units only when they follow a number: "M-Sand" and "green gram" aren't sizes. */
@@ -63,6 +72,21 @@ const UNITS_AFTER_NUMBER = new Map(
     in: 'inch',
   }),
 )
+
+/**
+ * How shops count and pack things. Beside another word they say nothing about the product, but
+ * they stay words, because of names such as "roofing sheet" and கட்டு கம்பி.
+ */
+const PACKING = new Set(
+  `load loads loadu lodu lorry bag bags moota mootai piece pieces pcs peesu box boxes bundle bundles
+  packet packets pack packs coil coils sheet sheets roll rolls dozen kattu
+  லோடு மூட்டை பீஸ் பாக்ஸ் பண்டல் பாக்கெட் கட்டு காயில் ஷீட்
+  पीस पैकेट बंडल बोरी दर्जन`.split(/\s+/),
+)
+
+export function isPacking(word: string): boolean {
+  return PACKING.has(word)
+}
 
 /** Splits text into lower-case words, keeping sizes such as `12mm` apart from them. */
 export function tokenize(text: string): Tokens {
@@ -85,8 +109,11 @@ export function tokenize(text: string): Tokens {
       continue
     }
     const unit = UNITS.get(token) ?? (open && UNITS_AFTER_NUMBER.get(token))
-    if (unit === undefined) words.push(token)
-    else if (open) open.unit = unit
+    if (unit === undefined) {
+      // "5 load" is how many, not a size of the product.
+      if (open && isPacking(token)) sizes.pop()
+      words.push(token)
+    } else if (open) open.unit = unit
     open = undefined
   }
 

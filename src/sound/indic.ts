@@ -1,4 +1,4 @@
-import type { Consonant, Sound } from './types'
+import type { Consonant, Detail, Heard, Sound } from './types'
 
 // Unicode gives each of the nine scripts a block of 0x80 characters, in nearly the same letter
 // order. So the position inside the block says which letter it is, whatever the script.
@@ -21,12 +21,20 @@ const DDHA = 0x22
 const NA = 0x28
 const YA = 0x2f
 const HARD_RA = 0x31
+const NYA = 0x1e
 const NUKTA = 0x3c
+const GURMUKHI_RRA = 0x5c
 const VIRAMA = 0x4d
 
 /** The consonants from ka (0x15) to ha (0x39), one character per position. */
 const CONSONANTS = 'KKKKNSSSSNTTTTNTTTTNNPPPPMYRRLLLVSSSH'
 const KA = 0x15
+
+/** What each of those letters says beyond its sound. A dot means nothing more. */
+const DETAILS = 'kkggnccjjNttddnttddnnp.bb....llz.sss.'
+const DETAIL_NAMES: Record<string, Detail> = { N: 'ny', z: 'zh', '.': '' }
+/** Tamil and Malayalam write k and g (t and d, p and b) with one letter, unless it is doubled. */
+const STOPS = 'KTPS'
 
 const VOWEL_LETTERS: Record<number, Sound[]> = {
   5: ['a'],
@@ -92,13 +100,26 @@ const VOWELLESS: Record<number, Record<number, Consonant>> = {
 }
 const CHILLU_N = 0x7b
 
+/** Positions of the long vowels, as letters and as signs. */
+const LONG_VOWELS = [0x06, 0x08, 0x0a, 0x3e, 0x40, 0x42]
+/** Positions of the vowels whose short and long forms are different letters. */
+const SHORT_VOWELS = [0x05, 0x07, 0x09, 0x3f, 0x41]
+
+function vowelDetail(position: number): Detail {
+  if (LONG_VOWELS.includes(position)) return 'long'
+  return SHORT_VOWELS.includes(position) ? 'short' : ''
+}
+
 export function isIndic(codePoint: number): boolean {
   return codePoint >= FIRST && codePoint <= LAST
 }
 
 /** Reads letters of the nine Indian scripts. Expects NFC text without zero-width joiners. */
-export function indicSounds(text: string): Sound[] {
-  const out: Sound[] = []
+export function indicSounds(text: string): Heard[] {
+  const out: Heard[] = []
+  const add = (sound: Sound, detail: Detail = ''): void => {
+    out.push({ sound, detail })
+  }
   let i = 0
 
   while (i < text.length) {
@@ -110,21 +131,21 @@ export function indicSounds(text: string): Sound[] {
     const near = (distance: number): number => text.charCodeAt(i + distance) - start
 
     if (ANUSVARA_SIGNS.includes(letter)) {
-      out.push('N')
+      add('N', 'dot')
       i++
       continue
     }
 
     const vowel = VOWEL_LETTERS[letter]
     if (vowel) {
-      out.push(...vowel)
+      for (const sound of vowel) add(sound, vowelDetail(letter))
       i++
       continue
     }
 
     const vowelless = VOWELLESS[script]?.[letter]
     if (vowelless) {
-      out.push(vowelless)
+      add(vowelless)
       i++
       continue
     }
@@ -136,6 +157,17 @@ export function indicSounds(text: string): Sound[] {
       continue
     }
 
+    const mark = DETAILS[letter - KA] ?? ''
+    let detail = DETAIL_NAMES[mark] ?? (mark as Detail)
+    const doubled =
+      (near(1) === VIRAMA && near(2) === letter) || (near(-1) === VIRAMA && near(-2) === letter)
+    if ((script === TAMIL || script === MALAYALAM) && !doubled && letter < NA) {
+      if (STOPS.includes(consonant) && detail !== 'j') detail = ''
+    }
+    if ((script === TAMIL || script === MALAYALAM) && !doubled && detail === 'p') detail = ''
+    // ஞ before ச is the plain n of "manjal". Only on its own is it a different sound.
+    if (letter === NYA && near(1) === VIRAMA && CONSONANTS[near(2) - KA] === 'S') detail = ''
+
     // Tamil ற்ற is said "tr", as in காற்று (kaatru): the first ற is a T, the second stays R.
     if (script === TAMIL && letter === HARD_RA && near(1) === VIRAMA && near(2) === HARD_RA) {
       consonant = 'T'
@@ -143,10 +175,8 @@ export function indicSounds(text: string): Sound[] {
 
     // Malayalam റ്റ is said "tt", and ന്റ is said "nt", as in സിമന്റ് (cement).
     if (script === MALAYALAM && letter === HARD_RA) {
-      const doubled = near(1) === VIRAMA && near(2) === HARD_RA
-      const afterDoubled = near(-1) === VIRAMA && near(-2) === HARD_RA
       const afterN = (near(-1) === VIRAMA && near(-2) === NA) || near(-1) === CHILLU_N
-      if (doubled || afterDoubled || afterN) consonant = 'T'
+      if (doubled || afterN) consonant = 'T'
     }
 
     let next = i + 1
@@ -154,7 +184,10 @@ export function indicSounds(text: string): Sound[] {
     if (hasNukta) {
       next++
       // ड़ and ढ़ are said "r". Other dotted letters keep the sound of the plain letter.
-      if (letter === DDA || letter === DDHA) consonant = 'R'
+      if (letter === DDA || letter === DDHA) {
+        consonant = 'R'
+        detail = 'flap'
+      }
     }
 
     // Bengali য and Odia ଯ are said "j". With a dot (য়), or joined to the letter before, it is "y".
@@ -165,9 +198,11 @@ export function indicSounds(text: string): Sound[] {
       near(-1) !== VIRAMA
     ) {
       consonant = 'S'
+      detail = 'j'
     }
 
-    out.push(consonant)
+    if (script === GURMUKHI && letter === GURMUKHI_RRA) detail = 'flap'
+    add(consonant, detail)
 
     // A consonant carries "a" unless a vowel sign replaces it or a virama removes it.
     const sign = text.charCodeAt(next) - start
@@ -175,10 +210,10 @@ export function indicSounds(text: string): Sound[] {
     if (sign === VIRAMA) {
       next++
     } else if (signVowel) {
-      out.push(...signVowel)
+      for (const sound of signVowel) add(sound, vowelDetail(sign))
       next++
     } else {
-      out.push('a')
+      add('a', 'short')
     }
     i = next
   }

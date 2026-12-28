@@ -80,6 +80,28 @@ describe('concept linking', () => {
   })
 })
 
+describe('English pack names', () => {
+  const find = createSearch(named('Gravel 20 mm', 'வெங்காயம்'), {
+    keys: ['name'],
+    languages: [],
+    packs,
+  })
+
+  test.each(['aggregate', 'agregate', 'aggregates', 'agregrate'])('%s is close enough', (query) => {
+    expect(find(query)[0]).toMatchObject({ via: 'meaning', matched: 'aggregate' })
+  })
+
+  test('a word that only sounds alike is not', () => {
+    expect(find('cricket')).toEqual([])
+  })
+
+  test('typos: onoin and onin find onion, union does not', () => {
+    expect(find('onoin')).toHaveLength(1)
+    expect(find('onin')).toHaveLength(1)
+    expect(find('union')).toEqual([])
+  })
+})
+
 describe('several words', () => {
   test.each([
     ['red brick', 20],
@@ -98,7 +120,45 @@ describe('several words', () => {
       languages: [],
     })
     expect(find('red brick')[0]?.item.name).toBe('Red Brick')
-    expect(find('red brick')).toHaveLength(3)
+    // Products matching only one of the words are too far below to show.
+    expect(find('red brick')).toHaveLength(1)
+    expect(find('green brick')).toHaveLength(2)
+  })
+
+  test('packing words do not lower the score', () => {
+    const plain = first('vengayam')?.score ?? 0
+    for (const query of [
+      '5 load vengayam',
+      'vengayam 2 moota',
+      'vengayam 3 box',
+      '1 ton vengayam',
+    ]) {
+      expect(first(query)?.item.id, query).toBe(0)
+      expect(first(query)?.score, query).toBeGreaterThan(plain - 0.06)
+    }
+    expect(first('vengayam 2 moota')?.score).toBeGreaterThan(plain - 0.03)
+  })
+
+  test('packing words count inside product and pack names', () => {
+    const find = createSearch(
+      named('Steel Rod 12 mm', 'Binding Wire 1 kg', 'Roofing Nail', 'Roofing Sheet'),
+      { keys: ['name'], languages: ['ta'], packs },
+    )
+    expect(find('kattu kambi')[0]?.item.name).toBe('Binding Wire 1 kg')
+    expect(find('roofing sheet')[0]?.item.name).toBe('Roofing Sheet')
+    expect(find('sheet')[0]?.item.name).toBe('Roofing Sheet')
+  })
+
+  test('packing words never match by sound', () => {
+    const find = createSearch(named('Egg'), { keys: ['name'], languages: ['ta'], packs })
+    expect(find('muttai')).toHaveLength(1)
+    expect(find('moota')).toEqual([])
+  })
+
+  test('the last word names the thing, so it wins a tie', () => {
+    const find = createSearch(named('Wire Nail', 'Copper Wire'), { keys: ['name'], languages: [] })
+    expect(find('wire')[0]?.item.name).toBe('Copper Wire')
+    expect(find('nail')[0]?.item.name).toBe('Wire Nail')
   })
 
   test('sizes adjust the ranking', () => {

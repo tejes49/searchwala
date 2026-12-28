@@ -1,3 +1,3 @@
-export { similarity } from './distance'
-export { sounds } from './sounds'
-export type { Sound } from './types'
+export { countConsonants, similarity } from './distance'
+export { listen, sounds } from './sounds'
+export type { Heard, Sound } from './types'

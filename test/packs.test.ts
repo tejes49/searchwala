@@ -25,14 +25,6 @@ const KNOWN_CLASHES: Record<string, string[]> = {
   குழாய்: ['pipe', 'tap'],
 }
 
-/** Spellings people do type that score just under the cut-off. For Phase 3; remove when fixed. */
-const KNOWN_MISSES = [
-  'kayaru (rope) found nothing',
-  'nei (ghee) found nothing',
-  'ney (ghee) found nothing',
-  'theyila (tea) found nothing',
-]
-
 describe.each([construction, grocery])('$name pack', (pack) => {
   test('no duplicate ids', () => {
     const ids = pack.concepts.map((concept) => concept.id)
@@ -119,10 +111,7 @@ describe.each([construction, grocery])('$name pack', (pack) => {
         }
       }
     }
-    const known = KNOWN_MISSES.filter((miss) =>
-      pack.concepts.some(({ id }) => miss.includes(`(${id})`)),
-    )
-    expect(missed.sort()).toEqual(known)
+    expect(missed).toEqual([])
   })
 })
 

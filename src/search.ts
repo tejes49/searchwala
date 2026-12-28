@@ -1,31 +1,39 @@
 import { isLinked, prepareConcept, sameWord } from './link'
 import { checkLimit, checkOptions } from './options'
-import { type Sound, similarity, sounds } from './sound'
-import { type Size, tokenize } from './tokenize'
+import { countConsonants, type Heard, listen, similarity } from './sound'
+import { typos } from './spelling'
+import { isPacking, type Size, tokenize } from './tokenize'
+import {
+  HIDE_BELOW,
+  MEANING_SAME,
+  MEANING_SOUND,
+  MIN_SIMILARITY,
+  PACKING_WEIGHT,
+  PRODUCT_SOUND,
+  SIZE_PENALTY,
+  TEXT_PLURAL,
+  TEXT_SAME,
+  TEXT_START,
+  TYPO_PENALTY,
+} from './tuning'
 import type { SearchFunction, SearchOptions, SearchResult } from './types'
 
-// The layers, strongest first. An exact word always beats a word that only sounds the same.
-const TEXT_SAME = 1
-const TEXT_PLURAL = 0.99
-const TEXT_START = 0.9
-const MEANING_SAME = 0.99
-const MEANING_SOUND = 0.98
-const PRODUCT_SOUND = 0.95
-
-/** A match by sound must score at least this much, after its layer's weight. */
-const MIN_MEANING = 0.84
-const MIN_SOUND = 0.84 * PRODUCT_SOUND
-/** Taken off when none of the sizes in the query fit the product. */
-const SIZE_PENALTY = 0.05
 /** How many neighbouring query words are tried as one word: "kothu malli" is "kothumalli". */
 const MAX_JOINED = 3
 const DEFAULT_LIMIT = 10
 /** Nobody types a longer product search. This keeps a pasted essay from slowing the app. */
 const MAX_QUERY_LENGTH = 200
 
-type Match = Pick<SearchResult<unknown>, 'score' | 'via' | 'matched'>
+type Match = Pick<SearchResult<unknown>, 'score' | 'via' | 'matched'> & { wordsAfter: number }
 /** One searchable word and the products it leads to, by position. */
-type Entry = { key: string; label: string; sounds: Sound[] | undefined; products: Set<number> }
+type Entry = {
+  key: string
+  label: string
+  /** Missing when the word is too short, or is English and must be spelled right. */
+  sounds: Heard[] | undefined
+  /** Each product, with how many words follow this one in its name. */
+  products: Map<number, number>
+}
 
 /** Prepares a list of products and returns the function that searches it. */
 export function createSearch<T>(products: readonly T[], options: SearchOptions): SearchFunction<T> {
@@ -35,13 +43,15 @@ export function createSearch<T>(products: readonly T[], options: SearchOptions):
   /** Words in the products themselves: the text and sound layers. */
   const productWords = new Map<string, Entry>()
   /** Names of the concepts that products are linked to: the meaning layer. */
-  const conceptNames = new Map<string, Entry>()
+  const nativeNames = new Map<string, Entry>()
+  const englishNames = new Map<string, Entry>()
   const productSizes: Size[][] = []
 
   const concepts = (options.packs ?? []).flatMap((pack) =>
     pack.concepts.map((concept) => ({
       prepared: prepareConcept(concept),
-      names: [...concept.en, ...options.languages.flatMap((language) => concept[language] ?? [])],
+      english: concept.en,
+      native: options.languages.flatMap((language) => concept[language] ?? []),
     })),
   )
 
@@ -49,13 +59,20 @@ export function createSearch<T>(products: readonly T[], options: SearchOptions):
     const fields = options.keys.flatMap((key) => readField(item, key.split('.'))).map(tokenize)
     const texts = fields.map((field) => field.words)
     productSizes.push(fields.flatMap((field) => field.sizes))
-    for (const word of texts.flat()) addEntry(productWords, word, word, product)
+    for (const words of texts) {
+      words.forEach((word, i) => {
+        addEntry(productWords, word, word, product, words.length - 1 - i, readSounds)
+      })
+    }
     for (const concept of concepts) {
       if (!isLinked(texts, concept.prepared)) continue
-      for (const name of concept.names) {
+      for (const name of concept.english) {
         // The text and sound layers already cover the words in the product itself.
         if (texts.some((words) => words.includes(name))) continue
-        addEntry(conceptNames, tokenize(name).words.join(''), name, product)
+        addEntry(englishNames, tokenize(name).words.join(''), name, product, 0)
+      }
+      for (const name of concept.native) {
+        addEntry(nativeNames, tokenize(name).words.join(''), name, product, 0, readSounds)
       }
     }
   })
@@ -63,29 +80,32 @@ export function createSearch<T>(products: readonly T[], options: SearchOptions):
   /** The best match of one query word for every product it finds. */
   function matchWord(word: string): Map<number, Match> {
     const best = new Map<number, Match>()
-    const wordSounds = readSounds(word)
+    // "2 load" must not find something that sounds like "load".
+    const wordSounds = isPacking(word) ? undefined : readSounds(word)
 
-    const offer = (entry: Entry, match: Match): void => {
-      for (const product of entry.products) {
-        if (match.score > (best.get(product)?.score ?? 0)) best.set(product, match)
+    const offer = (entry: Entry, via: Match['via'], score: number): void => {
+      if (score === 0) return
+      for (const [product, wordsAfter] of entry.products) {
+        const match = { score, via, matched: entry.label, wordsAfter }
+        const current = best.get(product)
+        if (!current || isBetter(match, current)) best.set(product, match)
       }
     }
-    const soundsLike = (entry: Entry, weight: number, min: number): number => {
-      const score = wordSounds && entry.sounds ? similarity(wordSounds, entry.sounds) * weight : 0
-      return score >= min ? score : 0
+    const soundsLike = (entry: Entry): number => {
+      if (!wordSounds || !entry.sounds) return 0
+      const score = similarity(wordSounds, entry.sounds)
+      return score >= minSimilarity(wordSounds, entry.sounds) ? score : 0
     }
 
     for (const entry of productWords.values()) {
-      const text = textScore(word, entry.key)
-      if (text > 0) offer(entry, { score: text, via: 'text', matched: entry.label })
-      const sound = soundsLike(entry, PRODUCT_SOUND, MIN_SOUND)
-      if (sound > text) offer(entry, { score: sound, via: 'sound', matched: entry.label })
+      offer(entry, 'text', textScore(word, entry.key))
+      offer(entry, 'sound', soundsLike(entry) * PRODUCT_SOUND)
     }
-    for (const entry of conceptNames.values()) {
-      const score = sameWord(word, entry.key)
-        ? MEANING_SAME
-        : soundsLike(entry, MEANING_SOUND, MIN_MEANING)
-      if (score > 0) offer(entry, { score, via: 'meaning', matched: entry.label })
+    for (const entry of nativeNames.values()) {
+      offer(entry, 'meaning', word === entry.key ? MEANING_SAME : soundsLike(entry) * MEANING_SOUND)
+    }
+    for (const entry of englishNames.values()) {
+      offer(entry, 'meaning', englishScore(word, entry.key))
     }
     return best
   }
@@ -108,15 +128,29 @@ export function createSearch<T>(products: readonly T[], options: SearchOptions):
       found.push(row)
     }
 
-    const results: SearchResult<T>[] = []
+    // Packing words hardly count, unless there is nothing else in the query.
+    const weights = words.map((word) => (isPacking(word) ? PACKING_WEIGHT : 1))
+    const ranked: (Match & { product: number })[] = []
     for (const product of candidates) {
-      const match = combine(found, product)
+      const match = combine(found, weights, product)
       if (!match) continue
       const penalty = SIZE_PENALTY * (1 - sizeFit(sizes, productSizes[product] ?? []))
-      results.push({ item: items[product] as T, ...match, score: match.score * (1 - penalty) })
+      ranked.push({ ...match, product, score: match.score * (1 - penalty) })
     }
-    // Sorting is stable, so equal scores keep the order of the catalogue.
-    return results.sort((a, b) => b.score - a.score).slice(0, limit)
+    // In English the last word names the thing: "copper wire" is a wire, "wire nail" is a nail.
+    // Sorting is stable, so full ties keep the order of the catalogue.
+    ranked.sort((a, b) => b.score - a.score || a.wordsAfter - b.wordsAfter)
+
+    const lowest = (ranked[0]?.score ?? 0) * HIDE_BELOW
+    return ranked
+      .filter((match) => match.score >= lowest)
+      .slice(0, limit)
+      .map(({ product, score, via, matched }) => ({
+        item: items[product] as T,
+        score,
+        via,
+        matched,
+      }))
   }
 }
 
@@ -131,21 +165,45 @@ function readField(value: unknown, path: readonly string[]): string[] {
   return typeof value === 'string' || typeof value === 'number' ? [String(value)] : []
 }
 
-function addEntry(entries: Map<string, Entry>, key: string, label: string, product: number): void {
+function addEntry(
+  entries: Map<string, Entry>,
+  key: string,
+  label: string,
+  product: number,
+  wordsAfter: number,
+  read?: (word: string) => Heard[] | undefined,
+): void {
   if (!key) return
   let entry = entries.get(key)
   if (!entry) {
-    entry = { key, label, sounds: readSounds(key), products: new Set() }
+    entry = { key, label, sounds: read?.(key), products: new Map() }
     entries.set(key, entry)
   }
-  entry.products.add(product)
+  entry.products.set(product, Math.min(wordsAfter, entry.products.get(product) ?? wordsAfter))
 }
 
 /** The sounds of a word, or nothing when it is too short to be compared by sound. */
-function readSounds(word: string): Sound[] | undefined {
+function readSounds(word: string): Heard[] | undefined {
   if (/^[a-z]{1,2}$/.test(word)) return undefined
-  const found = sounds(word)
+  const found = listen(word)
   return found.length > 1 ? found : undefined
+}
+
+function minSimilarity(a: readonly Heard[], b: readonly Heard[]): number {
+  const [one, two, more] = MIN_SIMILARITY
+  const consonants = Math.min(countConsonants(a), countConsonants(b))
+  return consonants <= 1 ? one : consonants === 2 ? two : more
+}
+
+/** English pack names need the right spelling. By sound, "cricket" is close to "aggregate". */
+function englishScore(query: string, name: string): number {
+  if (sameWord(query, name)) return MEANING_SAME
+  const count = typos(query, name)
+  return count === undefined ? 0 : MEANING_SOUND - count * TYPO_PENALTY
+}
+
+function isBetter(a: Match, b: Match): boolean {
+  return a.score > b.score || (a.score === b.score && a.wordsAfter < b.wordsAfter)
 }
 
 function textScore(query: string, word: string): number {
@@ -158,9 +216,13 @@ function textScore(query: string, word: string): number {
 
 /**
  * Finds the best way to split the query into single and joined words for one product.
- * The score is the average over all query words, so matching more of them ranks higher.
+ * The score is the weighted average over the query words, so matching more of them ranks higher.
  */
-function combine(found: readonly Map<number, Match>[][], product: number): Match | undefined {
+function combine(
+  found: readonly Map<number, Match>[][],
+  weights: readonly number[],
+  product: number,
+): Match | undefined {
   type Step = { total: number; top: Match | undefined }
   const steps: Step[] = [{ total: 0, top: undefined }]
 
@@ -171,14 +233,15 @@ function combine(found: readonly Map<number, Match>[][], product: number): Match
       if (!match) return
       const length = index + 1
       const before = steps[end - length] as Step
-      const total = before.total + match.score * length
+      const weight = weights.slice(end - length, end).reduce((sum, one) => sum + one, 0)
+      const total = before.total + match.score * weight
       if (total > best.total) best = { total, top: stronger(before.top, match) }
     })
     steps.push(best)
   }
 
   const { total, top } = steps[steps.length - 1] as Step
-  return top && { ...top, score: total / (found.length - 1) }
+  return top && { ...top, score: total / weights.reduce((sum, one) => sum + one, 0) }
 }
 
 /** The match to show as the reason. On a tie, the longer word says more. */
