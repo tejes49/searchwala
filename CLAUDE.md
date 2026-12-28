@@ -163,43 +163,43 @@ Publish only `dist`, `README.md` and `LICENSE`, using the `files` field.
 
 ### Phase 0: Setup
 
-- [ ] Run `node prototype/bench.mjs` and confirm it matches the baseline in section 3
-- [ ] `package.json` at version `0.1.0`, with `exports` for the root and each pack, `sideEffects: false`, and `repository` set to the GitHub repo
-- [ ] TypeScript, Vitest, Biome, tsdown, `.gitignore`, MIT `LICENSE` in my GitHub name
-- [ ] Scripts: `build`, `test`, `lint`, `typecheck`, `bench`, and `check` (runs everything needed before a release)
-- [ ] GitHub Actions: run `check` on every push and pull request, on Node 22 and 24
+- [x] Run `node prototype/bench.mjs` and confirm it matches the baseline in section 3
+- [x] `package.json` at version `0.1.0`, with `exports` for the root and each pack, `sideEffects: false`, and `repository` set to the GitHub repo
+- [x] TypeScript, Vitest, Biome, tsdown, `.gitignore`, MIT `LICENSE` in my GitHub name
+- [x] Scripts: `build`, `test`, `lint`, `typecheck`, `bench`, and `check` (runs everything needed before a release)
+- [x] GitHub Actions: run `check` on every push and pull request, on Node 22 and 24
 
 **Done when:** `npm run check` passes locally and on GitHub.
 
 ### Phase 1: Sound engine
 
-- [ ] Port `sound.mjs` into `src/sound/` with clear names and types
-- [ ] Give each script exception its own small rule and test: Tamil ற்ற, Bengali and Gurmukhi letters that differ, Malayalam chillu letters, nukta letters
-- [ ] Normalise input first, so composed and decomposed forms of a letter give the same result
-- [ ] Tests: words from all nine scripts, English spelling variants, empty strings, emoji, digits, mixed scripts, very long input
-- [ ] A test that the port matches the prototype for every word in `prototype/*.json`. If a difference is deliberate, list it with the reason.
+- [x] Port `sound.mjs` into `src/sound/` with clear names and types
+- [x] Give each script exception its own small rule and test: Tamil ற்ற, Bengali and Gurmukhi letters that differ, Malayalam chillu letters, nukta letters
+- [x] Normalise input first, so composed and decomposed forms of a letter give the same result
+- [x] Tests: words from all nine scripts, English spelling variants, empty strings, emoji, digits, mixed scripts, very long input
+- [x] A test that the port matches the prototype for every word in `prototype/*.json`. If a difference is deliberate, list it with the reason.
 
 **Done when:** all tests pass and I have looked over a printed list of about 30 Tamil words with their sounds.
 
 ### Phase 2A: Search
 
-- [ ] `tokenize.ts`: split on spaces and punctuation; keep Indian vowel signs attached to their letter; separate numbers from units (`12mm` → `12`, `mm`)
-- [ ] `createSearch` with the text, meaning and sound layers
-- [ ] Whole-word concept linking with simple plurals, plus the `not` list (fixes bug 4)
-- [ ] Products named in an Indian script also link to concepts, so `onion` finds a product called வெங்காயம்
-- [ ] Queries with several words: `red brick`, `pachai milagai`, `vengayam 1 kg`, `12mm kambi`. Score each word, and also try neighbouring words joined together, because people write `kothamalli` and `kothu malli`. Products matching more of the words rank higher.
-- [ ] Sizes and numbers only adjust the ranking. `1 kg` alone must not match every product.
-- [ ] Move the 29 prototype concepts into the grocery and construction packs
+- [x] `tokenize.ts`: split on spaces and punctuation; keep Indian vowel signs attached to their letter; separate numbers from units (`12mm` → `12`, `mm`)
+- [x] `createSearch` with the text, meaning and sound layers
+- [x] Whole-word concept linking with simple plurals, plus the `not` list (fixes bug 4)
+- [x] Products named in an Indian script also link to concepts, so `onion` finds a product called வெங்காயம்
+- [x] Queries with several words: `red brick`, `pachai milagai`, `vengayam 1 kg`, `12mm kambi`. Score each word, and also try neighbouring words joined together, because people write `kothamalli` and `kothu malli`. Products matching more of the words rank higher.
+- [x] Sizes and numbers only adjust the ranking. `1 kg` alone must not match every product.
+- [x] Move the 29 prototype concepts into the grocery and construction packs
 
 **Done when:** accuracy on both query files is at least the baseline, measured with the new search.
 
 ### Phase 2B: Packs
 
-- [ ] **Grocery pack:** grow to about 100 concepts, including betel leaf
-- [ ] Spoken forms go in the packs, not the sound engine: சக்கரை for sugar, வெத்தலை for betel leaf
-- [ ] **Construction pack:** about 60 concepts, such as sand, M-sand, P-sand, brick, cement, steel rod, gravel, tile, paint, pipe, wire, plywood, nail
-- [ ] For construction words, my Hugging Face dataset `tejes49/construction-orders-tanglish` is a source. Ask me for the file. Use it only to find vocabulary and don't copy order messages into the package.
-- [ ] Pack tests: no duplicate ids, every word is in the right script for its language, and no two concepts in a pack share a word unless it is listed as a known clash
+- [x] **Grocery pack:** grow to about 100 concepts, including betel leaf
+- [x] Spoken forms go in the packs, not the sound engine: சக்கரை for sugar, வெத்தலை for betel leaf
+- [x] **Construction pack:** about 60 concepts, such as sand, M-sand, P-sand, brick, cement, steel rod, gravel, tile, paint, pipe, wire, plywood, nail
+- [x] For construction words, my Hugging Face dataset `tejes49/construction-orders-tanglish` is a source. Ask me for the file. Use it only to find vocabulary and don't copy order messages into the package.
+- [x] Pack tests: no duplicate ids, every word is in the right script for its language, and no two concepts in a pack share a word unless it is listed as a known clash
 
 **Pack honesty:** I can check the Tamil. Create `packs/REVIEW.md` listing every word per language as "checked" or "not checked by a native speaker". If you aren't sure of a word, leave it out. A missing word is better than a wrong one.
 
@@ -209,12 +209,12 @@ Publish only `dist`, `README.md` and `LICENSE`, using the `files` field.
 
 The most important phase. Tune only on `queries-dev.json`.
 
-- [ ] First add dev cases for the known bugs, plus at least 60 more unrelated words and 30 more English queries
-- [ ] Add a **fine detail score** as a tie-breaker: t/d, k/g, p/b, long/short vowels, ன/ண/ஞ. It should be a small penalty, because Tamil speakers mix these up when typing in English letters.
-- [ ] Be stricter with short words
-- [ ] When the query is an exact English word in the catalogue, text matches always come first
-- [ ] Put all costs and thresholds in one file, each with a comment saying why it has that value
-- [ ] `npm run bench` prints dev, blind and unrelated scores, by language. For the blind set, print **scores only**, not the misses, so nobody tunes on it.
+- [x] First add dev cases for the known bugs, plus at least 60 more unrelated words and 30 more English queries
+- [x] Add a **fine detail score** as a tie-breaker: t/d, k/g, p/b, long/short vowels, ன/ண/ஞ. It should be a small penalty, because Tamil speakers mix these up when typing in English letters.
+- [x] Be stricter with short words
+- [x] When the query is an exact English word in the catalogue, text matches always come first
+- [x] Put all costs and thresholds in one file, each with a comment saying why it has that value
+- [x] `npm run bench` prints dev, blind and unrelated scores, by language. For the blind set, print **scores only**, not the misses, so nobody tunes on it.
 
 The blind set's misses were seen once while making the prototype, so describe it as "not used for tuning", not as "never seen".
 
@@ -234,24 +234,24 @@ The blind set's misses were seen once while making the prototype, so describe it
 
 ### Phase 4: Speed and packaging
 
-- [ ] `bench/speed.ts` with 100, 1,000 and 5,000 generated products
-- [ ] Compare the query with each **unique word** once, not with every product
-- [ ] Skip words that can't possibly match, based on length and consonants, before the full comparison. Add a test that results are identical with and without this shortcut.
-- [ ] Target: under 10 ms per search at 5,000 products on a normal laptop
-- [ ] Target: core under 6 KB gzipped, checked by `size-limit`
-- [ ] Run `publint` and `attw`
-- [ ] Install the output of `npm pack` in a temporary project and test it from ESM, CommonJS, TypeScript and a Vite browser build
+- [x] `bench/speed.ts` with 100, 1,000 and 5,000 generated products
+- [x] Compare the query with each **unique word** once, not with every product
+- [x] Skip words that can't possibly match, based on length and consonants, before the full comparison. Add a test that results are identical with and without this shortcut.
+- [x] Target: under 10 ms per search at 5,000 products on a normal laptop
+- [x] Target: core under 6 KB gzipped, checked by `size-limit`
+- [x] Run `publint` and `attw`
+- [x] Install the output of `npm pack` in a temporary project and test it from ESM, CommonJS, TypeScript and a Vite browser build
 
 **Done when:** `npm run check` covers all of this and passes.
 
 ### Phase 5: README and demo
 
-- [ ] README opening: one sentence, the results table (query, Fuse.js, searchwala), install, and a 6-line example
-- [ ] Then: options, packs, making your own pack, supported languages with their review status, accuracy and how it was measured, known limits
-- [ ] `bench/compare.ts` produces the comparison with Fuse.js and MiniSearch. Be fair: say they are good libraries that were never designed for this.
+- [x] README opening: one sentence, the results table (query, Fuse.js, searchwala), install, and a 6-line example
+- [x] Then: options, packs, making your own pack, supported languages with their review status, accuracy and how it was measured, known limits
+- [x] `bench/compare.ts` produces the comparison with Fuse.js and MiniSearch. Be fair: say they are good libraries that were never designed for this.
 - [ ] Demo page in `demo/`, deployed to GitHub Pages: a search box, a sample catalogue, language switches, and a small label showing why each result matched. It must work well on a phone.
-- [ ] `CONTRIBUTING.md` with a simple "add your language" guide and a matching issue template
-- [ ] Credits: IFCT 2017 names come from the MIT-licensed `@ifct2017/descriptions` package
+- [x] `CONTRIBUTING.md` with a simple "add your language" guide and a matching issue template
+- [x] Credits: IFCT 2017 names come from the MIT-licensed `@ifct2017/descriptions` package
 
 **Done when:** the demo is live and every number in the README matches the script output.
 
